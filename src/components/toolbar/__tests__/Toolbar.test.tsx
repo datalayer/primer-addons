@@ -9,7 +9,7 @@ import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ThemeProvider } from "@primer/react";
-import { Toolbar as BareToolbar, overflowKeys } from "../Toolbar";
+import { Toolbar as BareToolbar, minimumWidthOf, overflowKeys } from "../Toolbar";
 import type { ToolbarItem } from "../types";
 
 (
@@ -279,9 +279,11 @@ describe("Toolbar overflow the browser sees (28 November 2026)", () => {
     );
     Object.defineProperty(HTMLElement.prototype, "scrollWidth", {
       configurable: true,
+      // The line, the toolbar's first child: as wide as the room, its content 10px wider until the menu takes one.
       get(this: HTMLElement) {
-        if (this.getAttribute("role") !== "toolbar") return 0;
-        return this.querySelector("[data-toolbar-overflow]") ? room : room + 10;
+        const toolbar = this.parentElement;
+        if (toolbar?.getAttribute("role") !== "toolbar" || this !== toolbar.firstElementChild) return 0;
+        return toolbar.querySelector("[data-toolbar-overflow]") ? 0 : room + 10;
       },
     });
     restore.push(() => {
@@ -298,5 +300,36 @@ describe("Toolbar overflow the browser sees (28 November 2026)", () => {
     // Re-rendered, it stays folded rather than flip back.
     act(() => root.render(<Toolbar items={items} />));
     expect(onLine()).not.toContain("three");
+  });
+});
+
+describe("a spacer on the line (28 November 2026)", () => {
+  it("counts the spacer's minimum and its gap: the chat header's leading spacer pushed its last button 2px past the edge", () => {
+    const items: ToolbarItem[] = [
+      { key: "lead", type: "spacer" } as ToolbarItem,
+      button("a"),
+      button("b"),
+    ];
+    const widths: Record<string, number> = { a: 80, b: 80 };
+    // 8 (the spacer) + 80 + 80 + two 4px gaps = 176: fits in 176, not in 175.
+    expect(overflowKeys(items, (key) => widths[key] ?? 0, 176, 4, 28).size).toBe(0);
+    expect(overflowKeys(items, (key) => widths[key] ?? 0, 175, 4, 28).size).toBe(1);
+  });
+});
+
+describe("the least room a line needs (28 November 2026)", () => {
+  it("counts what never leaves, the empty items' gaps, and the menu's button when anything can leave", () => {
+    const items: ToolbarItem[] = [
+      { key: "lead", type: "spacer" } as ToolbarItem,
+      button("chip"),
+      button("panel", { pinned: true }),
+      button("agents", { pinned: true }),
+      button("extra"),
+    ];
+    const widths: Record<string, number> = { chip: 0, panel: 28, agents: 94, extra: 60 };
+    // 8 + 0 + 28 + 94, four items so three 4px gaps, then the button and its gap: 130 + 12 + 32 = 174.
+    expect(minimumWidthOf(items, (key) => widths[key] ?? 0, 4, 28, (key) => key === "chip")).toBe(174);
+    // Nothing can leave: no button counted.
+    expect(minimumWidthOf(items.slice(0, 4), (key) => widths[key] ?? 0, 4, 28, (key) => key === "chip")).toBe(142);
   });
 });

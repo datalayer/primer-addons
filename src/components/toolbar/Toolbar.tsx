@@ -57,7 +57,7 @@ import { ActionMenu, IconButton } from "@primer/react";
 import { KebabHorizontalIcon } from "@primer/octicons-react";
 import { Box } from "../box/Box";
 import type { ToolbarProps, ToolbarItem } from "./types";
-import { ToolbarRenderer } from "./ToolbarRenderer";
+import { SPACER_MIN_WIDTH, ToolbarRenderer } from "./ToolbarRenderer";
 
 /** Space between two items, as the flex `gap` below sets it, by default. */
 const ITEM_GAP = 2;
@@ -112,8 +112,10 @@ export function overflowKeys(
   laidOut?: (key: string) => boolean,
 ): Set<string> {
   const hidden = new Set<string>();
+  // A spacer takes what is left, and never less than its minimum: that minimum, and its gap, are on the line
+  // whatever the room (the chat header's leading spacer, 8px and a gap, pushed its last button past the edge).
   const widthOfItem = (item: ToolbarItem) =>
-    item.type === "spacer" ? 0 : widthOf(item.key);
+    item.type === "spacer" ? SPACER_MIN_WIDTH : widthOf(item.key);
   const used = () => {
     // What the line holds, as the browser lays it out: a 0px item that is
     // on the line takes its gap like any other (the Accountant's two empty
@@ -121,8 +123,9 @@ export function overflowKeys(
     const shown = ordered.filter(
       (item) =>
         !hidden.has(item.key) &&
-        (widthOfItem(item) > 0 ||
-          (item.type !== "spacer" && laidOut?.(item.key) === true)),
+        (item.type === "spacer" ||
+          widthOfItem(item) > 0 ||
+          laidOut?.(item.key) === true),
     );
     const total = shown.reduce((sum, item) => sum + widthOfItem(item), 0);
     return (
@@ -153,6 +156,33 @@ export function overflowKeys(
   return hidden;
 }
 
+/**
+ * The least room a line needs: the items that never leave it — pinned, spacers at their minimum, and those laid
+ * out empty, which still take their gap — and, when any item can leave, the menu's button with its gap.
+ * Exported for tests.
+ */
+export function minimumWidthOf(
+  ordered: ToolbarItem[],
+  widthOf: (key: string) => number,
+  gap: number = ITEM_GAP,
+  triggerWidth: number = OVERFLOW_TRIGGER_WIDTH,
+  laidOut?: (key: string) => boolean,
+): number {
+  const width = (item: ToolbarItem) => (item.type === "spacer" ? SPACER_MIN_WIDTH : widthOf(item.key));
+  const stays = ordered.filter(
+    (item) =>
+      item.type === "spacer" ||
+      (item.pinned === true && width(item) > 0) ||
+      (width(item) === 0 && laidOut?.(item.key) === true),
+  );
+  const leaves = ordered.some((item) => !item.pinned && item.type !== "spacer" && width(item) > 0);
+  return (
+    stays.reduce((sum, item) => sum + width(item), 0) +
+    Math.max(0, stays.length - 1) * gap +
+    (leaves ? gap + triggerWidth : 0)
+  );
+}
+
 export function Toolbar({
   items,
   extraItems,
@@ -164,6 +194,7 @@ export function Toolbar({
   gap = ITEM_GAP,
   overflowAriaLabel,
   keyboardNavigation = true,
+  onMinimumWidth,
 }: ToolbarProps) {
   const allItems: ToolbarItem[] = useMemo(() => {
     if (!extraItems?.length) return items;
@@ -215,6 +246,11 @@ export function Toolbar({
   const [hiddenKeys, setHiddenKeys] = useState<ReadonlySet<string>>(
     () => new Set(),
   );
+  // What is off the line now, for the measurement to compare its answer with.
+  const hiddenNow = useRef(hiddenKeys);
+  hiddenNow.current = hiddenKeys;
+  // The least room last told to the host.
+  const minimumNow = useRef(-1);
   const [menuOpen, setMenuOpen] = useState(false);
 
   const keys = useMemo(
@@ -290,8 +326,13 @@ export function Toolbar({
       undefined,
       laidOut,
     );
-    const excess = container.scrollWidth - container.clientWidth;
-    if (next.size === 0 && excess > 0.5) {
+    // Read on the line itself: it shrinks beside the menu's button, and what runs past it runs under that button.
+    // Only when the sum agrees with what is drawn: mid-change, the line can still show the items the sum moved.
+    const excess = row.scrollWidth - row.clientWidth;
+    const agrees =
+      next.size === hiddenNow.current.size &&
+      [...next].every((key) => hiddenNow.current.has(key));
+    if (agrees && excess > 0.5) {
       unseen.current += excess;
       next = overflowKeys(
         ordered,
@@ -302,12 +343,18 @@ export function Toolbar({
         laidOut,
       );
     }
+    // The least room the line needs, told to the host when it changes.
+    const minimum = Math.ceil(minimumWidthOf(ordered, widthOf, gap, undefined, laidOut));
+    if (minimum !== minimumNow.current) {
+      minimumNow.current = minimum;
+      onMinimumWidth?.(minimum);
+    }
     setHiddenKeys((previous) =>
       previous.size === next.size && [...next].every((key) => previous.has(key))
         ? previous
         : next,
     );
-  }, [ordered, gap]);
+  }, [ordered, gap, onMinimumWidth]);
 
   useLayoutEffect(() => {
     // A new set of items is shown whole first, so each one is measured on

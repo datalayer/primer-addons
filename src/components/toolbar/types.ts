@@ -203,6 +203,12 @@ export interface ToolbarProps {
    * default.
    */
   keyboardNavigation?: boolean;
+  /**
+   * The least room the line needs, in pixels: what never leaves it (pinned items, spacers at their minimum, the
+   * gaps of items laid out empty) and, when anything can leave, the menu's button. Called when it changes, so a
+   * host can keep that room for the toolbar — what is beside it gives way instead of running under it.
+   */
+  onMinimumWidth?: (width: number) => void;
 }
 
 /**

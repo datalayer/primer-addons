@@ -18,6 +18,9 @@ import { ToolbarButton } from "./ToolbarButton";
 import { ToolbarDropdown } from "./ToolbarDropdown";
 import { ToolbarDivider } from "./ToolbarDivider";
 
+/** The least a spacer takes on the line: the overflow counts it, so the two never disagree. */
+export const SPACER_MIN_WIDTH = 8;
+
 export interface ToolbarRendererProps {
   items: ToolbarItem[];
   disabled?: boolean;
@@ -95,7 +98,7 @@ export function ToolbarRenderer({
 
           case "spacer":
             return (
-              <Box key={item.key} sx={{ flex: "1 1 auto", minWidth: 8 }} />
+              <Box key={item.key} sx={{ flex: "1 1 auto", minWidth: SPACER_MIN_WIDTH }} />
             );
 
           case "custom":

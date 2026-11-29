@@ -5,3 +5,4 @@
 
 export * from './Helper';
 export * from './Portals';
+export * from './Download';

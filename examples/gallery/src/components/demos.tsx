@@ -33,6 +33,17 @@ import { LandingDemo } from './LandingDemo';
 import { ButtonDemo } from './ButtonDemo';
 import { ToolbarDemo } from './ToolbarDemo';
 import { FloatingToolbarDemo } from './FloatingToolbarDemo';
+import { ViewTabsDemo } from './ViewTabsDemo';
+import { TruncateDemo } from './TruncateDemo';
+import { ActionButtonsDemo } from './ActionButtonsDemo';
+import { LabelsDemo } from './LabelsDemo';
+import { AnimatedTextDemo } from './AnimatedTextDemo';
+import { ToastPanelDemo } from './ToastPanelDemo';
+import { TimelineDemo } from './TimelineDemo';
+import { ProgressDemo } from './ProgressDemo';
+import { SparklinesDemo } from './SparklinesDemo';
+import { FluentEmojiDemo } from './FluentEmojiDemo';
+import { DisplayHelpersDemo, LoadingDemo } from './DisplayDemo';
 
 export const demos: Demo[] = [
   {
@@ -216,5 +227,77 @@ export const demos: Demo[] = [
     title: 'Floating Toolbar',
     description: 'Selection-aware floating toolbar.',
     render: () => <FloatingToolbarDemo />,
+  },
+  {
+    slug: 'view-tabs',
+    title: 'View Tabs',
+    description: 'Tabs over a view: icons, counts, a rule after a tab, disabled tabs, a trailing control, and the arrow keys.',
+    render: () => <ViewTabsDemo />,
+  },
+  {
+    slug: 'truncate',
+    title: 'Truncate',
+    description: "Text cut at a width with an ellipsis, the whole of it in a tooltip: inline, expandable, and with the Box's sx (container queries included).",
+    render: () => <TruncateDemo />,
+  },
+  {
+    slug: 'action-buttons',
+    title: 'Action Buttons',
+    description: 'Copy to clipboard, a long action that spins until its promise settles, upload, and download as CSV or JSON.',
+    render: () => <ActionButtonsDemo />,
+  },
+  {
+    slug: 'labels',
+    title: 'Status Labels',
+    description: 'The pills that qualify an entry (alpha, admin, default, soon, or any word in a tone) and Public / Private.',
+    render: () => <LabelsDemo />,
+  },
+  {
+    slug: 'animated-text',
+    title: 'Animated Text',
+    description: 'A sentence whose words change in turn, in theme colours.',
+    render: () => <AnimatedTextDemo />,
+  },
+  {
+    slug: 'toast-panel',
+    title: 'Toast Panel',
+    description: 'The toast queue and its panel: info, success, warning, error, a detail, an action.',
+    render: () => <ToastPanelDemo />,
+  },
+  {
+    slug: 'timeline',
+    title: 'Timeline',
+    description: 'Steps over time, each in the colour of its status.',
+    render: () => <TimelineDemo />,
+  },
+  {
+    slug: 'progress',
+    title: 'Progress',
+    description: 'A progress ring, a countdown timer and a spinner bar.',
+    render: () => <ProgressDemo />,
+  },
+  {
+    slug: 'sparklines',
+    title: 'Sparklines',
+    description: 'A small line of numbers, still or live.',
+    render: () => <SparklinesDemo />,
+  },
+  {
+    slug: 'fluent-emoji',
+    title: 'Fluent Emoji',
+    description: "Microsoft's Fluent drawings of the faces offered, at any size, with the system emoji for the others.",
+    render: () => <FluentEmojiDemo />,
+  },
+  {
+    slug: 'loading',
+    title: 'Loading',
+    description: 'Busy dots, a centered spinner, and skeletons of an avatar and a notebook.',
+    render: () => <LoadingDemo />,
+  },
+  {
+    slug: 'display-helpers',
+    title: 'Display Helpers',
+    description: 'Code preview, horizontal center, visually hidden and placeholder.',
+    render: () => <DisplayHelpersDemo />,
   },
 ];

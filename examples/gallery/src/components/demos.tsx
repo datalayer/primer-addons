@@ -33,7 +33,7 @@ import { LandingDemo } from './LandingDemo';
 import { ButtonDemo } from './ButtonDemo';
 import { ToolbarDemo } from './ToolbarDemo';
 import { FloatingToolbarDemo } from './FloatingToolbarDemo';
-import { ViewTabsDemo } from './ViewTabsDemo';
+import { TabsDemo } from './TabsDemo';
 import { TruncateDemo } from './TruncateDemo';
 import { ActionButtonsDemo } from './ActionButtonsDemo';
 import { LabelsDemo } from './LabelsDemo';
@@ -229,10 +229,10 @@ export const demos: Demo[] = [
     render: () => <FloatingToolbarDemo />,
   },
   {
-    slug: 'view-tabs',
-    title: 'View Tabs',
-    description: 'Tabs over a view: icons, counts, a rule after a tab, disabled tabs, a trailing control, and the arrow keys.',
-    render: () => <ViewTabsDemo />,
+    slug: 'tabs',
+    title: 'Tabs',
+    description: 'ViewTabs over a view (icons, counts, a rule after a tab, disabled tabs, a trailing control, the arrow keys), the open tab in the address with useTabParam, RouteTabs whose tabs are routes, and a row longer than its room.',
+    render: () => <TabsDemo />,
   },
   {
     slug: 'truncate',

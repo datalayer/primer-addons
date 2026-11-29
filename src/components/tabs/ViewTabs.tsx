@@ -19,7 +19,8 @@
  * - A tab may be `disabled`, its `title` saying why; it may carry a `count`.
  * - A tab may carry a `leadingVisual`, an icon before its label (the user,
  *   21 November 2026: the application page's Build, Try, Validate and Ship).
- * - `useTabParam` (./useTabParam) keeps the open tab in the address (`?tab=`).
+ * - `useTabParam` (./useTabParam) keeps the open tab in the address (`?tab=`),
+ *   given the host's search pair (React Router's `useSearchParams()`).
  *
  * @module components/tabs/ViewTabs
  */

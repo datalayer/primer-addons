@@ -4,3 +4,5 @@
  */
 
 export * from './ViewTabs';
+export * from './RouteTabs';
+export * from './useTabParam';

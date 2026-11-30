@@ -26,7 +26,7 @@ export interface AppearanceMenuProps {
   /**
    * Whether the overlay offers the themes (their swatches, and with
    * `showThemePreviews` the chosen one's preview). Default: shown; `false`
-   * for a site that wears one theme — the overlay is the light / dark / auto
+   * for a site that wears one theme — the overlay is the light / dark / system
    * switch alone.
    */
   showThemeChooser?: boolean;

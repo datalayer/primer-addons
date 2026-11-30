@@ -5,6 +5,7 @@
 
 import { useState, type ReactElement } from "react";
 import { Button, IconButton, SegmentedControl, Tooltip } from "@primer/react";
+import { FeatureFlags } from "@primer/react/experimental";
 import {
   CircleIcon as SwatchIcon,
   DeviceDesktopIcon,
@@ -25,7 +26,7 @@ import { ThemePalettePreview } from "./ThemePalettePreview";
 
 /**
  * How the controls are laid out:
- * - `stacked` — the light / dark / auto switch centred above the theme
+ * - `stacked` — the light / dark / system switch centred above the theme
  *   swatches (lines of `themesPerLine`), optionally the chosen theme's
  *   preview under them: the appearance menu's panel.
  * - `inline` — one row: a small round button per theme, then the switch: a
@@ -59,12 +60,12 @@ export interface AppearanceControlsProps {
   onThemeChange?: (theme: ThemeVariant) => void;
   /** `stacked` by default; see {@link AppearanceControlsLayout}. */
   layout?: AppearanceControlsLayout;
-  /** Show the light / dark / auto switch. Default: shown. */
+  /** Show the light / dark / system switch. Default: shown. */
   showColorMode?: boolean;
   /**
    * Show the theme chooser (the swatches, and with `showThemePreviews` the
    * chosen theme's preview). Default: shown; `false` for a site that wears
-   * one theme, where the controls are the light / dark / auto switch alone.
+   * one theme, where the controls are the light / dark / system switch alone.
    */
   showThemeChooser?: boolean;
   /** Stacked, with the chooser: the chosen theme's name, description and preview under its swatches. Default: swatches only. */
@@ -152,31 +153,39 @@ export function AppearanceControls({
   const [isPreviewOpen, setIsPreviewOpen] = useState(false);
   const selectedTheme = themeConfigs[themeVariant];
 
+  // Each choice wears Primer's label tooltip (Tooltip v2), which names the
+  // button too: "Light", "Dark", "System". Primer keeps the segmented
+  // control's tooltips behind this flag.
   const colorModeSwitch = (
-    <SegmentedControl
-      aria-label="Color mode"
-      size="small"
-      onChange={(index: number) => {
-        const modes: ColorMode[] = ["light", "dark", "auto"];
-        onColorModeChange(modes[index]);
-      }}
-    >
-      <SegmentedControl.IconButton
-        selected={colorMode === "light"}
-        icon={SunIcon}
-        aria-label="Light"
-      />
-      <SegmentedControl.IconButton
-        selected={colorMode === "dark"}
-        icon={MoonIcon}
-        aria-label="Dark"
-      />
-      <SegmentedControl.IconButton
-        selected={colorMode === "auto"}
-        icon={DeviceDesktopIcon}
-        aria-label="Auto"
-      />
-    </SegmentedControl>
+    <FeatureFlags flags={{ primer_react_segmented_control_tooltip: true }}>
+      <SegmentedControl
+        aria-label="Color mode"
+        size="small"
+        onChange={(index: number) => {
+          const modes: ColorMode[] = ["light", "dark", "auto"];
+          onColorModeChange(modes[index]);
+        }}
+      >
+        <SegmentedControl.IconButton
+          selected={colorMode === "light"}
+          icon={SunIcon}
+          aria-label="Light"
+          tooltipDirection="s"
+        />
+        <SegmentedControl.IconButton
+          selected={colorMode === "dark"}
+          icon={MoonIcon}
+          aria-label="Dark"
+          tooltipDirection="s"
+        />
+        <SegmentedControl.IconButton
+          selected={colorMode === "auto"}
+          icon={DeviceDesktopIcon}
+          aria-label="System"
+          tooltipDirection="s"
+        />
+      </SegmentedControl>
+    </FeatureFlags>
   );
 
   if (layout === "inline") {

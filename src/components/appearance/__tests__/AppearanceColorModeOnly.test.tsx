@@ -7,7 +7,7 @@
 
 /**
  * `showThemeChooser={false}`: the appearance controls are light, dark and
- * auto alone — no theme swatch, no preview — for a site that wears one
+ * system alone — no theme swatch, no preview — for a site that wears one
  * theme; and they need no theme callback then.
  */
 
@@ -58,8 +58,84 @@ const themeButtons = (element: HTMLElement): string[] =>
     .map(variant => themeConfigs[variant].label)
     .filter(label => element.querySelector(`button[aria-label="${label}"]`));
 
+/**
+ * The colour-mode switch's buttons, each named by its tooltip (Primer's
+ * label tooltip: the button is labelled by the tooltip's text).
+ */
+const colorModeButtons = (element: HTMLElement): HTMLButtonElement[] =>
+  Array.from(
+    element.querySelectorAll<HTMLButtonElement>(
+      '[aria-label="Color mode"] button',
+    ),
+  );
+
+const accessibleName = (button: HTMLElement): string => {
+  const label = button.getAttribute('aria-label');
+  if (label) return label;
+  const ids = (button.getAttribute('aria-labelledby') ?? '').split(/\s+/);
+  return ids
+    .map(id => document.getElementById(id)?.textContent ?? '')
+    .join(' ')
+    .trim();
+};
+
+const colorModeNames = (element: HTMLElement): string[] =>
+  colorModeButtons(element).map(accessibleName);
+
+describe('the colour-mode switch', () => {
+  it('gives each choice a tooltip that names it: Light, Dark, System', () => {
+    for (const layout of ['stacked', 'inline'] as const) {
+      const element = render(
+        <AppearanceControls
+          withStore={false}
+          layout={layout}
+          colorMode="dark"
+          themeVariant="agent"
+          onColorModeChange={() => undefined}
+          showThemeChooser={false}
+        />,
+      );
+      const buttons = colorModeButtons(element);
+      expect(buttons.length).toBe(3);
+      const tooltips = buttons.map(button => {
+        const id = button.getAttribute('aria-labelledby');
+        expect(id).toBeTruthy();
+        const tooltip = document.getElementById(id!);
+        // Primer's tooltip: a popover of its own, beside the button.
+        expect(tooltip).toBeTruthy();
+        expect(tooltip).not.toBe(button);
+        expect(tooltip!.hasAttribute('popover')).toBe(true);
+        return tooltip!.textContent;
+      });
+      expect(tooltips).toEqual(['Light', 'Dark', 'System']);
+      expect(colorModeNames(element)).toEqual(['Light', 'Dark', 'System']);
+      act(() => root?.unmount());
+      host?.remove();
+      root = null;
+      host = null;
+    }
+  });
+
+  it('picks the mode of the choice clicked', () => {
+    const chosen: string[] = [];
+    const element = render(
+      <AppearanceControls
+        withStore={false}
+        colorMode="light"
+        themeVariant="agent"
+        onColorModeChange={mode => chosen.push(mode)}
+        showThemeChooser={false}
+      />,
+    );
+    const [, dark, system] = colorModeButtons(element);
+    act(() => dark.click());
+    act(() => system.click());
+    expect(chosen).toEqual(['dark', 'auto']);
+  });
+});
+
 describe('the appearance controls without the theme chooser', () => {
-  it('offer light, dark and auto, and no theme', () => {
+  it('offer light, dark and system, and no theme', () => {
     for (const layout of ['stacked', 'inline'] as const) {
       const element = render(
         <AppearanceControls
@@ -72,9 +148,7 @@ describe('the appearance controls without the theme chooser', () => {
           showThemePreviews
         />,
       );
-      expect(element.querySelector('[aria-label="Light"]')).toBeTruthy();
-      expect(element.querySelector('[aria-label="Dark"]')).toBeTruthy();
-      expect(element.querySelector('[aria-label="Auto"]')).toBeTruthy();
+      expect(colorModeNames(element)).toEqual(['Light', 'Dark', 'System']);
       expect(themeButtons(element)).toEqual([]);
       expect(element.textContent).not.toContain('Show preview');
       act(() => root?.unmount());

@@ -76,15 +76,15 @@ export default function App() {
   const systemMode = useSystemColorMode();
   const mode = colorMode === 'auto' ? systemMode : colorMode;
 
-  // A first visit opens on the earth theme, following the OS for the mode;
-  // after that the store remembers what the visitor chose.
+  // A first visit opens on the metal theme in dark; after that the store
+  // remembers what the visitor chose.
   useEffect(() => {
     if (typeof window === 'undefined') return;
     const persisted = window.localStorage.getItem('datalayer-theme');
     if (persisted) return;
     const { setTheme, setColorMode } = useThemeStore.getState();
-    setTheme('earth');
-    setColorMode('auto');
+    setTheme('metal');
+    setColorMode('dark');
   }, []);
 
   return (

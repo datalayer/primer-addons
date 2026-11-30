@@ -121,7 +121,7 @@ export const WithThemePreviews: Story = {
   render: (args) => <ThemedAppearanceControls {...args} />,
 };
 
-/** The light / dark / auto switch alone. */
+/** The light / dark / system switch alone. */
 export const ColorModeOnly: Story = {
   args: {
     showThemeChooser: false,

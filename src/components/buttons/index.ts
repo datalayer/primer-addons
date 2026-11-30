@@ -9,3 +9,4 @@ export * from './DownloadJsonButton';
 export * from './LongActionButton';
 export * from './UploadButton';
 export * from './VariantType';
+export * from './SplitButton';

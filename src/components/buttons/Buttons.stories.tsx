@@ -4,12 +4,13 @@
  */
 
 import type { Meta, StoryObj } from '@storybook/react';
-import { SyncIcon } from '@primer/octicons-react';
+import { CopyIcon, LinkIcon, SyncIcon } from '@primer/octicons-react';
 import { Box } from '../box/Box';
 import { CopyToClipboardButton } from './CopyToClipboardButton';
 import { DownloadCSVButton } from './DownloadCSVButton';
 import { DownloadJsonButton } from './DownloadJsonButton';
 import { LongActionButton } from './LongActionButton';
+import { SplitButton } from './SplitButton';
 import { UploadButton, UploadIconButton } from './UploadButton';
 
 const meta = {
@@ -44,6 +45,23 @@ export const AllButtons: Story = {
       <UploadIconButton label="Upload a file" upload={() => wait(100)} />
       <DownloadCSVButton data={[{ name: 'alpha', runs: 12 }]} fileName="runs" />
       <DownloadJsonButton data={[{ name: 'alpha', runs: 12 }]} fileName="runs" />
+    </Box>
+  ),
+};
+
+export const Split: Story = {
+  args: { value: 'copied' },
+  render: () => (
+    <Box p={3} bg="canvas.default">
+      <SplitButton
+        aria-label="Copy"
+        menuLabel="Copy options"
+        options={[
+          { value: 'text', label: 'Copy', icon: CopyIcon },
+          { value: 'link', label: 'Copy link', icon: LinkIcon },
+          { value: 'clear', label: 'Clear', action: true, variant: 'danger' },
+        ]}
+      />
     </Box>
   ),
 };

@@ -31,6 +31,7 @@ import { SliderDemo } from './SliderDemo';
 import { LogoDemo } from './LogoDemo';
 import { LandingDemo } from './LandingDemo';
 import { ButtonDemo } from './ButtonDemo';
+import { SplitButtonDemo } from './SplitButtonDemo';
 import { ToolbarDemo } from './ToolbarDemo';
 import { FloatingToolbarDemo } from './FloatingToolbarDemo';
 import { TabsDemo } from './TabsDemo';
@@ -57,6 +58,12 @@ export const demos: Demo[] = [
     title: 'Button',
     description: 'The buttons in the theme: variants, sizes, icons, states, links and groups.',
     render: () => <ButtonDemo />,
+  },
+  {
+    slug: 'split-button',
+    title: 'Split Button',
+    description: 'A main part that runs the current choice and a caret that opens the menu of choices: picked choices, a tool on or off, actions in titled sections, the keyboard.',
+    render: () => <SplitButtonDemo />,
   },
   {
     slug: 'appearance-menu',

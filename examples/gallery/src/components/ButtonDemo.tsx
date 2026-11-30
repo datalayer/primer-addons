@@ -18,14 +18,20 @@ import {
   DownloadIcon,
   GearIcon,
   KebabHorizontalIcon,
+  LinkIcon,
   PlusIcon,
   RocketIcon,
   SearchIcon,
   TrashIcon,
   TriangleDownIcon,
 } from '@primer/octicons-react';
-import { Box } from '@datalayer/primer-addons';
+import { Box, SplitButton, type SplitButtonOption } from '@datalayer/primer-addons';
 import { ExampleCode } from './BoxDemo';
+
+const COPY: SplitButtonOption[] = [
+  { value: 'text', label: 'Copy', icon: CopyIcon },
+  { value: 'link', label: 'Copy link', icon: LinkIcon },
+];
 
 const Row = ({ children }: { children: ReactNode }) => (
   <Box display="flex" flexWrap="wrap" alignItems="center" gap={2}>
@@ -155,21 +161,23 @@ const EXAMPLES: { title: string; caption: string; code: string; render: () => Re
   },
   {
     title: 'Links and groups',
-    caption: 'LinkButton looks like a button and goes somewhere. ButtonGroup joins actions that belong together; SegmentedControl chooses one of a few.',
+    caption: 'LinkButton looks like a button and goes somewhere. ButtonGroup joins actions that belong together; SplitButton runs the current choice, its caret opening the menu of choices (its own page, Split Button); SegmentedControl chooses one of a few.',
     code: `<LinkButton href="#">Read the docs</LinkButton>
 <ButtonGroup>
-  <Button>Copy</Button>
-  <IconButton icon={TriangleDownIcon} aria-label="More copy options" />
+  <Button>Bold</Button>
+  <Button>Italic</Button>
 </ButtonGroup>
+<SplitButton aria-label="Copy" menuLabel="Copy options" options={COPY} onRun={copy} />
 <SegmentedControl aria-label="Show as">…</SegmentedControl>`,
     render: () => (
       <Row>
         <LinkButton href="#" variant="primary">Get started</LinkButton>
         <LinkButton href="#">Read the docs</LinkButton>
         <ButtonGroup>
-          <Button leadingVisual={CopyIcon}>Copy</Button>
-          <IconButton icon={TriangleDownIcon} aria-label="More copy options" />
+          <Button>Bold</Button>
+          <Button>Italic</Button>
         </ButtonGroup>
+        <SplitButton aria-label="Copy" menuLabel="Copy options" options={COPY} />
         <Choice />
       </Row>
     ),

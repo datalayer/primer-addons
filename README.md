@@ -39,6 +39,7 @@ This project has been [shared in a discussion](https://github.com/primer/react/d
 - [x] Slider
 - [x] Sliding Panel
 - [x] Sparklines
+- [x] Split Button (a main part that runs the current choice, a caret that opens the menu of choices)
 - [x] Status Labels and Visibility Label
 - [x] Timeline
 - [x] Toast Panel and its queue (`toastQueue`)
@@ -97,6 +98,38 @@ toolbar, its parent and every item (an item that draws nothing takes no room).
 - In a row with other things, wrap the toolbar in a box of its own
   (`flex: 1 1 0; min-width: 0`): that box's width is the room it measures.
 - The gallery's *Toolbar* page shows an editor strip and a header row narrowing.
+
+### Split Button
+
+`SplitButton` is a main part that runs the current choice and a caret beside
+it that opens the menu of choices (Primer's `ButtonGroup`, `Button`,
+`IconButton` and `ActionMenu`, so it wears the theme, light and dark). A
+choice picked in the menu becomes the current one, and the main part says it
+and runs it (`onRun`); `onChange` hears the pick, `value` holds the current
+choice in the host (`defaultValue` otherwise). An option marked `action` runs
+at once when picked (`onSelect`) and leaves the current choice alone — a
+*Clear*, a colour, `selected` marking the one in use; `group` puts options in a
+titled section. `pressed` makes the main part a toggle (`aria-pressed`): a tool
+switched on and off.
+
+```tsx
+<SplitButton
+  aria-label="Copy"
+  menuLabel="Copy options"
+  options={[
+    { value: 'text', label: 'Copy', icon: CopyIcon },
+    { value: 'link', label: 'Copy link', icon: LinkIcon },
+    { value: 'clear', label: 'Clear', action: true, variant: 'danger' },
+  ]}
+  onRun={copy}
+  onSelect={clear}
+/>
+```
+
+The keyboard is Primer's: Enter or Space on either part, the arrows in the
+menu, Escape closes it and puts the focus back on the caret, which says it
+opens a menu (`aria-haspopup`) and whether it is open (`aria-expanded`). The
+gallery's *Split Button* page (`/split-button`) shows it.
 
 ## Reactor Plugins
 

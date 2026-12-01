@@ -172,4 +172,18 @@ describe('HoverCardDetails', () => {
     expect(onClose).toHaveBeenCalledTimes(1);
     expect(document.body.querySelector('[role="dialog"]')).toBeNull();
   });
+
+  it('floats on the overlay ground, opaque in every theme', () => {
+    act(() => root.render(<HoverCardDetails label="Titanic" onClose={() => {}}><p>everything</p></HoverCardDetails>));
+    const dialog = document.body.querySelector<HTMLElement>('[role="dialog"]')!;
+    const className = Array.from(dialog.classList).find(name => name.startsWith('bx-'));
+    const rules = Array.from(document.querySelectorAll<HTMLStyleElement>('style[data-primer-addons-box]'))
+      .flatMap(style => Array.from(style.sheet?.cssRules ?? []))
+      .map(rule => rule.cssText)
+      .filter(text => className && text.includes(`.${className}`))
+      .join('\n');
+    // Not the page's canvas, which metal dark paints as translucent glass.
+    expect(rules).toContain('var(--overlay-bgColor)');
+    expect(rules).not.toContain('var(--bgColor-default)');
+  });
 });

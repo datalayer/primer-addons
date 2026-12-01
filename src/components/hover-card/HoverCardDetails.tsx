@@ -110,6 +110,9 @@ export function HoverCardDetails({
         aria-modal="true"
         aria-label={label}
         onClick={(event: MouseEvent) => event.stopPropagation()}
+        // A panel floating over the page: the overlay's ground, opaque in every theme
+        // (`canvas.default` is translucent glass in metal dark).
+        variant="overlay"
         shadow="extraLarge"
         width={width}
         maxWidth="100%"
@@ -143,7 +146,7 @@ export function HoverCardDetails({
             right: 3,
             zIndex: 2,
             borderRadius: '50%',
-            bg: 'canvas.default',
+            bg: 'canvas.overlay',
           }}
         />
         {children}

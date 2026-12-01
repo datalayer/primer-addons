@@ -105,6 +105,32 @@ const anchorAt = (left: number, top: number) => ({
 });
 
 describe('where the card is put', () => {
+  it('goes into the theme provider\'s element, out of the card it grew from', () => {
+    // The provider's element carries the theme's custom properties; the card
+    // it is written in clips or animates.
+    const themed = document.createElement('div');
+    themed.setAttribute('data-datalayer-theme-scope', 'loop');
+    const card = document.createElement('div');
+    themed.appendChild(card);
+    document.body.appendChild(themed);
+    const inner = createRoot(card);
+    act(() => {
+      inner.render(
+        <HoverCardLayer anchor={anchorAt(400, 300)}>
+          <span>a themed card</span>
+        </HoverCardLayer>
+      );
+    });
+    const layer = [...themed.querySelectorAll<HTMLElement>('div')].find(
+      element => element.style.position === 'fixed'
+    );
+    expect(layer?.textContent).toBe('a themed card');
+    expect(layer?.parentElement).toBe(themed);
+    expect(card.contains(layer!)).toBe(false);
+    act(() => inner.unmount());
+    themed.remove();
+  });
+
   it('escapes the tree it was written in', () => {
     // Its parent clips, animates, or both; the body does neither.
     const { element } = place(anchorAt(400, 300));

@@ -106,12 +106,11 @@ const anchorAt = (left: number, top: number) => ({
 
 describe('where the card is put', () => {
   it('escapes the tree it was written in', () => {
-    // Its parent clips, animates, or both; Primer's portal root, beside the
-    // page and carrying the theme, does neither.
+    // Its parent clips, animates, or both; the body does neither.
     const { element } = place(anchorAt(400, 300));
 
     expect(host.contains(element)).toBe(false);
-    expect(element.closest('#__primerPortalRoot__')).not.toBeNull();
+    expect(element.parentElement).toBe(document.body);
     expect(element.textContent).toBe('a card');
   });
 

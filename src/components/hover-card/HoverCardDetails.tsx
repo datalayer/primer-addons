@@ -29,12 +29,20 @@
 import type { JSX, MouseEvent, ReactNode } from 'react';
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { IconButton } from '@primer/react';
+import { IconButton, useTheme } from '@primer/react';
 import { XIcon } from '@primer/octicons-react';
 import { Box } from '../box/Box';
 import { Card } from '../card/Card';
 import { HOVER_CARD_MOTION_MS } from './useHoverCard';
 import { usePrefersReducedMotion } from './usePrefersReducedMotion';
+
+/** The panel's ground: the theme's canvas over its overlay colour. */
+export function panelBackground(theme: unknown): string {
+  const canvas = (theme as { colors?: { canvas?: { default?: string; overlay?: string } } } | undefined)?.colors?.canvas;
+  const top = canvas?.default ?? 'var(--bgColor-default, #ffffff)';
+  const under = canvas?.overlay ?? top;
+  return `linear-gradient(${top}, ${top}), ${under}`;
+}
 
 export type HoverCardDetailsProps = {
   /** What the dialog is called, for assistive technology. */
@@ -56,6 +64,7 @@ export function HoverCardDetails({
   children,
 }: HoverCardDetailsProps): JSX.Element | null {
   const reduced = usePrefersReducedMotion();
+  const { theme } = useTheme();
   const [leaving, setLeaving] = useState(false);
   const dismiss = () => {
     if (leaving) {
@@ -110,9 +119,6 @@ export function HoverCardDetails({
         aria-modal="true"
         aria-label={label}
         onClick={(event: MouseEvent) => event.stopPropagation()}
-        // A panel floating over the page: the overlay's ground, opaque in every theme
-        // (`canvas.default` is translucent glass in metal dark).
-        variant="overlay"
         shadow="extraLarge"
         width={width}
         maxWidth="100%"
@@ -126,6 +132,11 @@ export function HoverCardDetails({
           ? undefined
           : `${leaving ? 'dlaHoverCardPanelOut' : 'dlaHoverCardPanelIn'} ${HOVER_CARD_MOTION_MS}ms ease-out both`}
         sx={{
+          // The theme's canvas, laid over its overlay colour: where the canvas is
+          // translucent glass (metal dark) the overlay shows through and the panel
+          // is opaque; elsewhere the canvas covers it. Both read from the theme,
+          // so nothing depends on what the body declares.
+          background: panelBackground(theme),
           '@keyframes dlaHoverCardPanelIn': {
             from: { transform: 'translateY(12px) scale(0.97)', opacity: 0 },
             to: { transform: 'translateY(0) scale(1)', opacity: 1 },
@@ -146,7 +157,7 @@ export function HoverCardDetails({
             right: 3,
             zIndex: 2,
             borderRadius: '50%',
-            bg: 'canvas.overlay',
+            bg: 'canvas.default',
           }}
         />
         {children}

@@ -16,7 +16,7 @@ import { act, useState } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { HoverCard } from '../HoverCard';
-import { HoverCardDetails } from '../HoverCardDetails';
+import { HoverCardDetails, panelBackground } from '../HoverCardDetails';
 import {
   HOVER_CARD_CLOSE_DELAY_MS,
   HOVER_CARD_MOTION_MS,
@@ -173,17 +173,10 @@ describe('HoverCardDetails', () => {
     expect(document.body.querySelector('[role="dialog"]')).toBeNull();
   });
 
-  it('floats on the overlay ground, opaque in every theme', () => {
-    act(() => root.render(<HoverCardDetails label="Titanic" onClose={() => {}}><p>everything</p></HoverCardDetails>));
-    const dialog = document.body.querySelector<HTMLElement>('[role="dialog"]')!;
-    const className = Array.from(dialog.classList).find(name => name.startsWith('bx-'));
-    const rules = Array.from(document.querySelectorAll<HTMLStyleElement>('style[data-primer-addons-box]'))
-      .flatMap(style => Array.from(style.sheet?.cssRules ?? []))
-      .map(rule => rule.cssText)
-      .filter(text => className && text.includes(`.${className}`))
-      .join('\n');
-    // Not the page's canvas, which metal dark paints as translucent glass.
-    expect(rules).toContain('var(--overlay-bgColor)');
-    expect(rules).not.toContain('var(--bgColor-default)');
+  it('lays the theme\'s canvas over its overlay colour', () => {
+    expect(panelBackground({ colors: { canvas: { default: 'rgba(30, 44, 54, 0.74)', overlay: '#25343F' } } })).toBe(
+      'linear-gradient(rgba(30, 44, 54, 0.74), rgba(30, 44, 54, 0.74)), #25343F',
+    );
+    expect(panelBackground(undefined)).toContain('var(--bgColor-default, #ffffff)');
   });
 });

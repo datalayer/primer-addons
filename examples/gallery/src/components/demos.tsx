@@ -31,6 +31,7 @@ import { SliderDemo } from './SliderDemo';
 import { LogoDemo } from './LogoDemo';
 import { LandingDemo } from './LandingDemo';
 import { ButtonDemo } from './ButtonDemo';
+import { FormDemo } from './FormDemo';
 import { SplitButtonDemo } from './SplitButtonDemo';
 import { ToolbarDemo } from './ToolbarDemo';
 import { FloatingToolbarDemo } from './FloatingToolbarDemo';
@@ -58,6 +59,12 @@ export const demos: Demo[] = [
     title: 'Button',
     description: 'The buttons in the theme: variants, sizes, icons, states, links and groups.',
     render: () => <ButtonDemo />,
+  },
+  {
+    slug: 'form',
+    title: 'Form',
+    description: "A form entry: Primer's form controls on the theme, with their captions, errors and states.",
+    render: () => <FormDemo />,
   },
   {
     slug: 'split-button',

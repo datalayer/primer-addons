@@ -4,7 +4,8 @@
  */
 
 import { useEffect, useState } from 'react';
-import { Sparklines, SparklinesLine } from '@datalayer/primer-addons';
+import { Button, Text } from '@primer/react';
+import { Box, Sparklines, SparklinesLine } from '@datalayer/primer-addons';
 import { Examples, Row, type Example } from './Examples';
 
 const DATA = [5, 10, 5, 20, 8, 15, 12, 18, 9, 22, 14, 25];
@@ -24,7 +25,64 @@ function Live() {
   );
 }
 
+/** The line drawn from its start, again at each Replay: the path's dash offset eased to nothing. */
+function Drawn() {
+  const [run, setRun] = useState(0);
+  return (
+    <Box display="flex" alignItems="center" gap={3}>
+      <Box
+        key={run}
+        sx={{
+          '& path': {
+            strokeDasharray: 1000,
+            strokeDashoffset: 1000,
+            animation: 'dlaSparklineDraw 1.6s ease-out forwards',
+          },
+          '@keyframes dlaSparklineDraw': { to: { strokeDashoffset: 0 } },
+          '@media (prefers-reduced-motion: reduce)': { '& path': { animation: 'none', strokeDashoffset: 0 } },
+        }}
+      >
+        <Sparklines data={DATA} width={240} height={48}>
+          <SparklinesLine color="var(--fgColor-accent)" style={{ strokeWidth: 2 }} />
+        </Sparklines>
+      </Box>
+      <Button size="small" onClick={() => setRun(value => value + 1)}>
+        Replay
+      </Button>
+    </Box>
+  );
+}
+
 const EXAMPLES: Example[] = [
+  {
+    title: 'Small, beside a number',
+    caption: 'A sparkline the size of a word, inline with the figure it tells the trend of.',
+    code: `<Text>Revenue 25k</Text>
+<Sparklines data={samples} width={64} height={16}>
+  <SparklinesLine color="var(--fgColor-success)" />
+</Sparklines>`,
+    render: () => (
+      <Box display="flex" alignItems="center" gap={2}>
+        <Text sx={{ fontWeight: 'semibold' }}>Revenue 25k</Text>
+        <Sparklines data={DATA} width={64} height={16}>
+          <SparklinesLine color="var(--fgColor-success)" />
+        </Sparklines>
+        <Text sx={{ color: 'fg.muted', fontSize: 0 }}>12 weeks</Text>
+      </Box>
+    ),
+  },
+  {
+    title: 'Drawn, an animation',
+    caption: 'The line draws itself from its start: its path dashed and the dash offset eased to nothing. Still for a reader who asked for less motion.',
+    code: `<Box sx={{
+  '& path': { strokeDasharray: 1000, strokeDashoffset: 1000,
+              animation: 'draw 1.6s ease-out forwards' },
+  '@keyframes draw': { to: { strokeDashoffset: 0 } },
+}}>
+  <Sparklines data={samples}><SparklinesLine /></Sparklines>
+</Box>`,
+    render: () => <Drawn />,
+  },
   {
     title: 'A line of numbers',
     caption: 'Sparklines scales data into its width and height; SparklinesLine draws it, in any color.',

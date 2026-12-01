@@ -249,6 +249,9 @@ const metalPainted: Record<'light' | 'dark', Record<string, string>> = {
     '--bgColor-accent-muted': 'rgba(255, 255, 255, 0.09)',
     '--borderColor-accent-muted': 'rgba(255, 255, 255, 0.22)',
     '--overlay-bgColor': '#25343F',
+    // A field's border reads on the glass: the hairline (18% white) all but vanished around a prompt.
+    '--control-borderColor-rest': 'rgba(255, 255, 255, 0.34)',
+    '--control-borderColor-emphasis': 'rgba(255, 255, 255, 0.5)',
     '--metal-primary-image': 'none',
     '--metal-primary-shadow': 'none',
     '--fgColor-default': '#FFFFFF',

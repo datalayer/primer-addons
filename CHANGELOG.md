@@ -8,6 +8,10 @@
 
 Each version links the section of the README that documents it. The `agent` theme is documented in [The `agent` theme](https://github.com/datalayer/primer-addons/blob/main/README.md#the-agent-theme), and shown, with the accents, in the gallery's *Theme Accents* page when the gallery wears it.
 
+## 1.0.58
+
+2 December 2026. `Dialog`: a modal on a frosted backdrop (the page blurred and dimmed under it) or a dim one (`backdrop="frosted" | "dim"`), named by its caller, `aria-modal`, the focus put inside on opening (`initialFocus`), kept inside and given back on closing (`restoreFocus`), closed by Escape and a press on the backdrop, `keepMounted` to stay hidden in the page while closed; portalled into the theme provider's element, the full-screen element or a given container; theme tokens only, no motion under reduced motion. Also since 1.0.57: `SplitButton`, the HoverCard and SlidingPanel opaque in every theme and portalled into the theme, Metal dark field borders, the colour-mode switch's tooltips, the gallery's Form and Sparklines pages, 13 more Fluent emojis.
+
 ## 1.0.54
 
 - A stored theme the registry no longer has is dropped when a theme store hydrates, the store's default standing, and a stored `loop` is read as `agent` (`RENAMED_THEMES`), so a person's choice follows the renamed theme; the legacy upgrade's anonymous variant is `site-anonymous`.

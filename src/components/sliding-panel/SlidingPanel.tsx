@@ -321,7 +321,10 @@ export const SlidingPanel = ({
           borderRight: edgeBorder.borderRight,
           borderBottom: edgeBorder.borderBottom,
           borderLeft: edgeBorder.borderLeft,
-          backgroundColor: style.bg,
+          // The tint over the page's own background: the muted colours are translucent in dark mode,
+          // so on their own the panel would show the page through it.
+          backgroundColor: 'var(--bgColor-default, #ffffff)',
+          backgroundImage: `linear-gradient(${style.bg}, ${style.bg})`,
           color: style.fg,
           textAlign: 'left',
           px: 4,

@@ -25,6 +25,40 @@ function Live() {
   );
 }
 
+/** Several metrics, each with the trend of its last weeks: a sparkline the size of a word per row. */
+const METRICS: { name: string; value: string; change: string; data: number[]; color: string }[] = [
+  { name: 'Revenue', value: '25k', change: '+18%', data: [5, 10, 5, 20, 8, 15, 12, 18, 9, 22, 14, 25], color: 'var(--fgColor-success)' },
+  { name: 'Sessions', value: '1,240', change: '+6%', data: [30, 32, 31, 35, 34, 38, 36, 40, 39, 41, 43, 44], color: 'var(--fgColor-accent)' },
+  { name: 'Credits', value: '312', change: '−4%', data: [40, 38, 42, 36, 39, 35, 37, 33, 36, 34, 32, 31], color: 'var(--fgColor-attention)' },
+  { name: 'Errors', value: '3', change: '−60%', data: [9, 7, 8, 6, 7, 5, 4, 5, 3, 4, 2, 3], color: 'var(--fgColor-danger)' },
+  { name: 'Agents', value: '18', change: '+2', data: [10, 10, 11, 12, 12, 13, 14, 14, 15, 16, 17, 18], color: 'var(--fgColor-done)' },
+  { name: 'Latency', value: '420 ms', change: '±0%', data: [44, 40, 46, 42, 45, 41, 43, 47, 42, 44, 41, 42], color: 'var(--fgColor-muted)' },
+];
+
+function Many() {
+  return (
+    <Box
+      display="grid"
+      gridTemplateColumns="auto auto 64px auto"
+      alignItems="center"
+      columnGap={3}
+      rowGap={2}
+      sx={{ fontSize: 1 }}
+    >
+      {METRICS.map(metric => (
+        <Box key={metric.name} display="contents">
+          <Text sx={{ color: 'fg.muted' }}>{metric.name}</Text>
+          <Text sx={{ fontWeight: 'semibold', textAlign: 'right' }}>{metric.value}</Text>
+          <Sparklines data={metric.data} width={64} height={16}>
+            <SparklinesLine color={metric.color} />
+          </Sparklines>
+          <Text sx={{ color: 'fg.muted', fontSize: 0 }}>{metric.change}</Text>
+        </Box>
+      ))}
+    </Box>
+  );
+}
+
 /** The line drawn from its start, again at each Replay: the path's dash offset eased to nothing. */
 function Drawn() {
   const [run, setRun] = useState(0);
@@ -70,6 +104,21 @@ const EXAMPLES: Example[] = [
         <Text sx={{ color: 'fg.muted', fontSize: 0 }}>12 weeks</Text>
       </Box>
     ),
+  },
+  {
+    title: 'Many small, one per metric',
+    caption: 'A sparkline per row of a table of figures: each the trend of its own metric, in its own color, read at a glance.',
+    code: `{metrics.map(metric => (
+  <>
+    <Text>{metric.name}</Text>
+    <Text>{metric.value}</Text>
+    <Sparklines data={metric.data} width={64} height={16}>
+      <SparklinesLine color={metric.color} />
+    </Sparklines>
+    <Text>{metric.change}</Text>
+  </>
+))}`,
+    render: () => <Many />,
   },
   {
     title: 'Drawn, an animation',

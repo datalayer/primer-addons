@@ -4,9 +4,10 @@
  */
 
 import { type KeyboardEvent, type MouseEvent, type ReactNode, useEffect, useMemo, useState } from 'react';
-import { IconButton } from '@primer/react';
+import { IconButton, useTheme } from '@primer/react';
 import { XIcon } from '@primer/octicons-react';
 import { Box } from '../box/Box';
+import { panelBackground } from '../hover-card/HoverCardDetails';
 
 export type SlidingPanelPosition = 'north' | 'south' | 'west' | 'east';
 
@@ -251,6 +252,7 @@ export const SlidingPanel = ({
   }
 
   const style = variantStyles[variant];
+  const { theme } = useTheme();
   const alerting = variant === 'error' || variant === 'danger';
   // Over the viewport, or over its own region of the page.
   const across = contained ? '100%' : '100vw';
@@ -321,10 +323,10 @@ export const SlidingPanel = ({
           borderRight: edgeBorder.borderRight,
           borderBottom: edgeBorder.borderBottom,
           borderLeft: edgeBorder.borderLeft,
-          // The tint over the page's own background: the muted colours are translucent in dark mode,
-          // so on their own the panel would show the page through it.
-          backgroundColor: 'var(--bgColor-default, #ffffff)',
-          backgroundImage: `linear-gradient(${style.bg}, ${style.bg})`,
+          // Opaque in every theme: the variant's tint over the panel background the hover card uses
+          // (the canvas over its overlay colour), since a theme's muted tints and even its default
+          // canvas (metal's, in dark mode) are translucent.
+          background: `linear-gradient(${style.bg}, ${style.bg}), ${panelBackground(theme)}`,
           color: style.fg,
           textAlign: 'left',
           px: 4,

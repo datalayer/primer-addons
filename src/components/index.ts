@@ -21,6 +21,7 @@ export * from "./color";
 export * from "./color-picker";
 export * from "./content-loader/ContentLoader";
 export * from "./date-picker";
+export * from "./dialog";
 export * from "./closeable-flash/CloseableFlash";
 export * from "./icons/CircleIcon";
 export * from "./side-overlay/SideOverlay";

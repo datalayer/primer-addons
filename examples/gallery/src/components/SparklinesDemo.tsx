@@ -113,6 +113,21 @@ function Drawn() {
 
 const EXAMPLES: Example[] = [
   {
+    title: 'Many small, one per metric, live',
+    caption: 'A sparkline per row of a table of figures, each updating: the trend of its own metric, in its own color, its figure and change read from the line.',
+    code: `{metrics.map(metric => (
+  <>
+    <Text>{metric.name}</Text>
+    <Text>{metric.value}</Text>
+    <Sparklines data={metric.data} width={64} height={16}>
+      <SparklinesLine color={metric.color} />
+    </Sparklines>
+    <Text>{metric.change}</Text>
+  </>
+))}`,
+    render: () => <Many />,
+  },
+  {
     title: 'Small, beside a number',
     caption: 'A sparkline the size of a word, inline with the figure it tells the trend of.',
     code: `<Text>Revenue 25k</Text>
@@ -128,21 +143,6 @@ const EXAMPLES: Example[] = [
         <Text sx={{ color: 'fg.muted', fontSize: 0 }}>12 weeks</Text>
       </Box>
     ),
-  },
-  {
-    title: 'Many small, one per metric, live',
-    caption: 'A sparkline per row of a table of figures, each updating: the trend of its own metric, in its own color, its figure and change read from the line.',
-    code: `{metrics.map(metric => (
-  <>
-    <Text>{metric.name}</Text>
-    <Text>{metric.value}</Text>
-    <Sparklines data={metric.data} width={64} height={16}>
-      <SparklinesLine color={metric.color} />
-    </Sparklines>
-    <Text>{metric.change}</Text>
-  </>
-))}`,
-    render: () => <Many />,
   },
   {
     title: 'Drawn, an animation',

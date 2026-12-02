@@ -27,6 +27,7 @@ import { DatePickerDemo } from './DatePickerDemo';
 import { SlidingPanelDemo } from './SlidingPanelDemo';
 import { SideOverlayDemo } from './SideOverlayDemo';
 import { PortalOverlayDemo } from './PortalOverlayDemo';
+import { DialogDemo } from './DialogDemo';
 import { SliderDemo } from './SliderDemo';
 import { LogoDemo } from './LogoDemo';
 import { LandingDemo } from './LandingDemo';
@@ -185,6 +186,13 @@ export const demos: Demo[] = [
     title: 'Side Overlay',
     description: 'Side-mounted overlay panel component.',
     render: () => <SideOverlayDemo />,
+  },
+  {
+    slug: 'dialog',
+    title: 'Dialog',
+    description:
+      "A modal over the page on a frosted backdrop (the page blurred and dimmed under it) or a dim one: a picture opened large, a chooser, and Primer's own Dialog beside them. Escape, a press outside and the close button close it; the focus stays inside while it is open and goes back when it closes.",
+    render: () => <DialogDemo />,
   },
   {
     slug: 'portal-overlay',

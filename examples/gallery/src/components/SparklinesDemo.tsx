@@ -25,17 +25,35 @@ function Live() {
   );
 }
 
-/** Several metrics, each with the trend of its last weeks: a sparkline the size of a word per row. */
-const METRICS: { name: string; value: string; change: string; data: number[]; color: string }[] = [
-  { name: 'Revenue', value: '25k', change: '+18%', data: [5, 10, 5, 20, 8, 15, 12, 18, 9, 22, 14, 25], color: 'var(--fgColor-success)' },
-  { name: 'Sessions', value: '1,240', change: '+6%', data: [30, 32, 31, 35, 34, 38, 36, 40, 39, 41, 43, 44], color: 'var(--fgColor-accent)' },
-  { name: 'Credits', value: '312', change: '−4%', data: [40, 38, 42, 36, 39, 35, 37, 33, 36, 34, 32, 31], color: 'var(--fgColor-attention)' },
-  { name: 'Errors', value: '3', change: '−60%', data: [9, 7, 8, 6, 7, 5, 4, 5, 3, 4, 2, 3], color: 'var(--fgColor-danger)' },
-  { name: 'Agents', value: '18', change: '+2', data: [10, 10, 11, 12, 12, 13, 14, 14, 15, 16, 17, 18], color: 'var(--fgColor-done)' },
-  { name: 'Latency', value: '420 ms', change: '±0%', data: [44, 40, 46, 42, 45, 41, 43, 47, 42, 44, 41, 42], color: 'var(--fgColor-muted)' },
+/** Several metrics, each with the trend of its last points, live: a sparkline the size of a word per row. */
+const METRICS: { name: string; unit: string; data: number[]; step: number; color: string }[] = [
+  { name: 'Revenue', unit: 'k', data: [5, 10, 5, 20, 8, 15, 12, 18, 9, 22, 14, 25], step: 6, color: 'var(--fgColor-success)' },
+  { name: 'Sessions', unit: '', data: [30, 32, 31, 35, 34, 38, 36, 40, 39, 41, 43, 44], step: 3, color: 'var(--fgColor-accent)' },
+  { name: 'Credits', unit: '', data: [40, 38, 42, 36, 39, 35, 37, 33, 36, 34, 32, 31], step: 4, color: 'var(--fgColor-attention)' },
+  { name: 'Errors', unit: '', data: [9, 7, 8, 6, 7, 5, 4, 5, 3, 4, 2, 3], step: 2, color: 'var(--fgColor-danger)' },
+  { name: 'Agents', unit: '', data: [10, 10, 11, 12, 12, 13, 14, 14, 15, 16, 17, 18], step: 1, color: 'var(--fgColor-done)' },
+  { name: 'Latency', unit: ' ms', data: [44, 40, 46, 42, 45, 41, 43, 47, 42, 44, 41, 42], step: 4, color: 'var(--fgColor-muted)' },
 ];
 
+/** The next point of a walk: a step up or down from the last, never under zero. */
+const next = (data: number[], step: number): number =>
+  Math.max(0, Math.round(data[data.length - 1] + (Math.random() * 2 - 1) * step));
+
+/** How the last point compares with the first one shown. */
+const changeOf = (data: number[]): string => {
+  const first = data[0] || 1;
+  const percent = Math.round(((data[data.length - 1] - first) / first) * 100);
+  return `${percent > 0 ? '+' : percent < 0 ? '−' : '±'}${Math.abs(percent)}%`;
+};
+
 function Many() {
+  const [series, setSeries] = useState(() => METRICS.map(metric => metric.data));
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setSeries(previous => previous.map((data, index) => [...data.slice(-11), next(data, METRICS[index].step)]));
+    }, 900);
+    return () => window.clearInterval(timer);
+  }, []);
   return (
     <Box
       display="grid"
@@ -43,18 +61,24 @@ function Many() {
       alignItems="center"
       columnGap={3}
       rowGap={2}
-      sx={{ fontSize: 1 }}
+      sx={{ fontSize: 1, fontVariantNumeric: 'tabular-nums' }}
     >
-      {METRICS.map(metric => (
-        <Box key={metric.name} display="contents">
-          <Text sx={{ color: 'fg.muted' }}>{metric.name}</Text>
-          <Text sx={{ fontWeight: 'semibold', textAlign: 'right' }}>{metric.value}</Text>
-          <Sparklines data={metric.data} width={64} height={16}>
-            <SparklinesLine color={metric.color} />
-          </Sparklines>
-          <Text sx={{ color: 'fg.muted', fontSize: 0 }}>{metric.change}</Text>
-        </Box>
-      ))}
+      {METRICS.map((metric, index) => {
+        const data = series[index];
+        return (
+          <Box key={metric.name} display="contents">
+            <Text sx={{ color: 'fg.muted' }}>{metric.name}</Text>
+            <Text sx={{ fontWeight: 'semibold', textAlign: 'right' }}>
+              {data[data.length - 1]}
+              {metric.unit}
+            </Text>
+            <Sparklines data={data} limit={12} width={64} height={16}>
+              <SparklinesLine color={metric.color} />
+            </Sparklines>
+            <Text sx={{ color: 'fg.muted', fontSize: 0, minWidth: '3.5em' }}>{changeOf(data)}</Text>
+          </Box>
+        );
+      })}
     </Box>
   );
 }
@@ -106,8 +130,8 @@ const EXAMPLES: Example[] = [
     ),
   },
   {
-    title: 'Many small, one per metric',
-    caption: 'A sparkline per row of a table of figures: each the trend of its own metric, in its own color, read at a glance.',
+    title: 'Many small, one per metric, live',
+    caption: 'A sparkline per row of a table of figures, each updating: the trend of its own metric, in its own color, its figure and change read from the line.',
     code: `{metrics.map(metric => (
   <>
     <Text>{metric.name}</Text>

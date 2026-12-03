@@ -28,6 +28,7 @@ import { SlidingPanelDemo } from './SlidingPanelDemo';
 import { SideOverlayDemo } from './SideOverlayDemo';
 import { PortalOverlayDemo } from './PortalOverlayDemo';
 import { DialogDemo } from './DialogDemo';
+import { LayoutDemo } from './LayoutDemo';
 import { SliderDemo } from './SliderDemo';
 import { LogoDemo } from './LogoDemo';
 import { LandingDemo } from './LandingDemo';
@@ -186,6 +187,13 @@ export const demos: Demo[] = [
     title: 'Side Overlay',
     description: 'Side-mounted overlay panel component.',
     render: () => <SideOverlayDemo />,
+  },
+  {
+    slug: 'layout',
+    title: 'Layout',
+    description:
+      'The page and content layouts: Stack, Cluster, Center, Grid, Sidebar, Split, Switcher and Holy Grail, most following the width of what holds them rather than the screen’s; and Masonry, cards of unequal heights packed in reading order, with a picture that arrives late and hundreds of cards.',
+    render: () => <LayoutDemo />,
   },
   {
     slug: 'dialog',

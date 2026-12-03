@@ -30,9 +30,9 @@ export const Row = ({ children }: { children: ReactNode }) => (
 
 export function Examples({ examples }: { examples: Example[] }) {
   return (
-    <Box display="grid" gap={4}>
+    <Box display="grid" gridTemplateColumns="minmax(0, 1fr)" gap={4}>
       {examples.map(example => (
-        <Box as="section" key={example.title} aria-label={example.title} display="grid" gap={2}>
+        <Box as="section" key={example.title} aria-label={example.title} display="grid" gridTemplateColumns="minmax(0, 1fr)" gap={2}>
           <Heading as="h3" sx={{ fontSize: 2, m: 0 }}>{example.title}</Heading>
           <Text as="p" sx={{ color: 'fg.muted', fontSize: 1, m: 0 }}>{example.caption}</Text>
           <Box p={3} border="1px solid" borderColor="border.default" borderRadius="card">

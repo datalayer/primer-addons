@@ -35,6 +35,7 @@ export * from "./buttons";
 export * from "./display";
 export * from "./emoji";
 export * from "./labels";
+export * from "./layout";
 export * from "./progress";
 export * from "./sparklines";
 export * from "./tabs";

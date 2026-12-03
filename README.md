@@ -131,6 +131,39 @@ menu, Escape closes it and puts the focus back on the caret, which says it
 opens a menu (`aria-haspopup`) and whether it is open (`aria-expanded`). The
 gallery's *Split Button* page (`/split-button`) shows it.
 
+### Layouts
+
+The page and content layouts, each a `Box` with a few props of its own (every other `Box` prop passes through), its gaps on the theme's space scale, responsive without being told — most by the width of what holds them, not the screen's. The gallery's *Layout* page (`/layout`) shows them all, in frames to narrow.
+
+| Layout | What it does | Its props |
+| --- | --- | --- |
+| `Stack` | Children one after the other with one gap, down the page or along a line. | `direction` (`vertical` \| `horizontal`, one per breakpoint), `gap`, `align`, `justify`, `wrap` |
+| `Cluster` | Items of their own width on a line that wraps: tags, buttons. | `gap`, `align`, `justify` |
+| `Center` | A column no wider than a measure, in the middle; the gutter outside the measure. | `maxWidth`, `gutter`, `intrinsic` |
+| `Grid` | Equal columns: as many as fit over a minimum width, or a number of them. | `minColumnWidth`, `auto` (`fill` \| `fit`), `columns` (one per breakpoint), `gap` |
+| `Sidebar` | A side of a set width beside the content; the two stack when the content would be under its minimum. | `aside`, `side` (`start` \| `end`), `sideWidth`, `contentMin`, `gap`, `align` |
+| `Split` | Two panes sharing the width by a ratio, stacked under a width of their holder. | `ratio`, `collapseBelow`, `gap`, `align` |
+| `Switcher` | A row of equal shares or a column, never something between. | `threshold`, `limit`, `gap` |
+| `HolyGrail` | Header, footer, and the content with a side on its left, its right or both; one column under a width of its holder (a container query). | `header`, `footer`, `left`, `right`, `leftWidth`, `rightWidth`, `collapseBelow`, `gap`, `landmarks` |
+| `Masonry` | Items of unequal heights packed in columns, in reading order. | `minColumnWidth`, `maxColumns`, `columns` (one per breakpoint), `gap`, `onLayout`; `Masonry.Item span="full"` |
+
+```tsx
+import { Card, Masonry } from '@datalayer/primer-addons';
+
+<Masonry minColumnWidth={280} gap={3}>
+  {specs.map(spec => <Card key={spec.id} border>…</Card>)}
+  {specs.length === 0 && (
+    <Masonry.Item span="full"><Card dashed>Nothing matches.</Card></Masonry.Item>
+  )}
+</Masonry>
+```
+
+`Masonry` places each item, in its order, at the top of the shortest column (the leftmost of those that are level). An item is never above the one before it, so the order reads down the page and left to right, and the elements stay in that order: Tab and a screen reader follow what is seen — which CSS columns do not give (they read down the first column, then the second). Any child is an item (a `Card`, a link, anything); it gets the column's width and keeps its height.
+
+- **Fast.** One `ResizeObserver` watches the masonry's width and every item's height (a picture that loads late, a card that opens); whatever changed, there is one layout per frame (`requestAnimationFrame`). A change of height reads nothing from the page — the observer hands the sizes over; a change of width writes the widths, reads the heights once, writes the places: never a read between two writes. Only the items that move are written, and React renders nothing for a layout. Measured in the gallery (headless Chromium): with 1200 cards, a height change that moves 860 cards takes about 2 ms of script, at 60 frames a second; a new width is laid out in about 11 ms for 300 cards and 17 ms for 600, the browser's own reflow of the cards included, and its frames are shorter than those of the same cards in a CSS grid.
+- **First paint.** Before it can measure — the server's HTML, a browser without `ResizeObserver`, a masonry that is hidden — the items are a CSS grid of the same columns, in the same order, each at its own height. In a browser the packing is done in a layout effect, before the first paint.
+- The masonry is what its items are placed in: pad a parent, not the masonry.
+
 ## Reactor Plugins
 
 Three plugins for hosts built on [`@datalayer/reactor`](https://github.com/datalayer/reactor), imported by path so a page without a reactor never pulls it in:

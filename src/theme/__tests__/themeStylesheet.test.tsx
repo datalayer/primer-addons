@@ -214,6 +214,10 @@ describe("the theme's drawing of Primer's components", () => {
     ]);
     // A button group: its two ends, through the token Primer draws them with.
     expect(css).toContain(`:scope ${s.buttonGroup} {\n  --borderRadius-medium: var(--theme-radius-control);\n}`);
+    // A select's options, where the browser lets a page draw them: the theme's overlay corner and ground, rounded rows, the chosen one in the accent.
+    expect(css).toContain(`@supports (appearance: base-select) {\n:scope ${s.select},\n:scope ${s.select}::picker(select) {\n  appearance: base-select;\n}`);
+    expect(css).toContain('border-radius: var(--theme-radius-overlay, 12px);');
+    expect(css).toContain(`:scope ${s.select} option:checked {\n  background-color: var(--bgColor-accent-muted);`);
     // Nothing else is touched: no overlay, no list item, no card, no table.
     expect(css).not.toMatch(/Overlay|ActionList|borderRadius-large|DataTable/);
   });

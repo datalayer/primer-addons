@@ -216,6 +216,8 @@ describe("the theme's drawing of Primer's components", () => {
     expect(css).toContain(`:scope ${s.buttonGroup} {\n  --borderRadius-medium: var(--theme-radius-control);\n}`);
     // A select's options, where the browser lets a page draw them: the theme's overlay corner and ground, rounded rows, the chosen one in the accent.
     expect(css).toContain(`@supports (appearance: base-select) {\n:scope ${s.select},\n:scope ${s.select}::picker(select) {\n  appearance: base-select;\n}`);
+    // The select keeps Primer's box: one line, centred, room for Primer's arrow at its end.
+    expect(css).toContain(`:scope ${s.select} {\n  align-items: center;\n  padding-block: 0;\n  min-block-size: 0;\n  white-space: nowrap;\n  padding-inline-end: var(--base-size-24, 1.5rem);\n}`);
     expect(css).toContain('border-radius: var(--theme-radius-overlay, 12px);');
     expect(css).toContain(`:scope ${s.select} option:checked {\n  background-color: var(--bgColor-accent-muted);`);
     // Nothing else is touched: no overlay, no list item, no card, no table.

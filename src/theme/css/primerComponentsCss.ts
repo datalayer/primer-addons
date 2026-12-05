@@ -56,6 +56,8 @@ const sel = primerComponentSelectors;
  *   corner, its ground and its hairline (no shadow: a theme draws one, the
  *   frame's), each option a
  *   rounded row, the chosen one in the accent; elsewhere the browser's own.
+ *   The select itself keeps Primer's box there: its label on one line,
+ *   centred, with room at its end for Primer's arrow.
  * - `radiusTable` — a data table's outer corners (`--table-border-radius`).
  * - `tableHeaderBg`, `tableHeaderFg` — its header band and header text.
  * - `tableBorder` — the hairline between and around its cells.
@@ -79,6 +81,13 @@ export function primerComponentsCss(shape: Partial<ThemeShape> = {}): string {
 :scope ${sel.select},
 :scope ${sel.select}::picker(select) {
   appearance: base-select;
+}
+:scope ${sel.select} {
+  align-items: center;
+  padding-block: 0;
+  min-block-size: 0;
+  white-space: nowrap;
+  padding-inline-end: var(--base-size-24, 1.5rem);
 }
 :scope ${sel.select}::picker-icon {
   display: none;

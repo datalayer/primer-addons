@@ -199,10 +199,10 @@ function vscodeVariables(mode: 'light' | 'dark'): Record<string, string> {
     '--control-borderColor-rest': v('inputBorder'),
     '--control-borderColor-emphasis': v('focusBorder'),
     '--control-fgColor-placeholder': v('inputPlaceholderForeground'),
-    // The editor's corners: square-ish everywhere.
+    // The editor's corners: 2px everywhere (lowered from 4px for the large, the user, 5 December 2026).
     '--borderRadius-small': '2px',
     '--borderRadius-medium': '2px',
-    '--borderRadius-large': '4px',
+    '--borderRadius-large': '2px',
     // The editor's controls: 26px tall, tight.
     '--control-medium-size': '26px',
     '--control-medium-paddingBlock': '4px',
@@ -247,12 +247,13 @@ export const vscodePortableThemeStyles = buildThemeStyles(vscodeLight, vscodeDar
   css: vscodeOwnCss,
   // The editor's shape: tight corners, flat surfaces, no motion.
   shape: {
+    // 2px everywhere, a bubble 3px (lowered, the user, 5 December 2026).
     radiusControl: '2px',
     radiusTable: '2px',
-    radiusOverlay: '4px',
-    radiusCard: '4px',
-    radiusBubble: '6px',
-    radiusFrame: '4px',
+    radiusOverlay: '2px',
+    radiusCard: '2px',
+    radiusBubble: '3px',
+    radiusFrame: '2px',
     shadow: 'none',
     motionStatus: '0ms',
     motionMessage: '0ms',

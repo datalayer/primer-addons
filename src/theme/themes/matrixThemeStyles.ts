@@ -245,6 +245,22 @@ const matrixFontFamily =
 export const matrixThemeStyles = buildThemeStyles(
   matrixLight,
   matrixDark,
-  { fontFamily: matrixFontFamily },
+  {
+    fontFamily: matrixFontFamily,
+    // A terminal's corners: 2px everywhere, a bubble 3px, in place of
+    // Primer's 6px and 12px (the user, 5 December 2026).
+    shape: {
+      radiusControl: '2px',
+      radiusTable: '2px',
+      radiusOverlay: '2px',
+      radiusCard: '2px',
+      radiusBubble: '3px',
+      radiusFrame: '2px',
+    },
+    variables: {
+      light: { '--borderRadius-small': '2px', '--borderRadius-medium': '2px', '--borderRadius-large': '2px' },
+      dark: { '--borderRadius-small': '2px', '--borderRadius-medium': '2px', '--borderRadius-large': '2px' },
+    },
+  },
 );
 

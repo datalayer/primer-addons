@@ -83,10 +83,10 @@ const themed = (variant: ThemeVariant, children?: React.ReactNode) => (
 );
 
 // Sand, ivory and sun draw their pill controls from the rounded shape.
-const WITH_STYLESHEET = ['agent', 'metal', 'vscode', 'sand', 'ivory', 'sun'];
+const WITH_STYLESHEET = ['agent', 'metal', 'vscode', 'matrix', 'sand', 'ivory', 'sun'];
 
 describe('a theme without a stylesheet', () => {
-  it('is every theme but agent, metal, vscode, sand, ivory and sun', () => {
+  it('is every theme but agent, metal, vscode, matrix, sand, ivory and sun', () => {
     for (const [name, config] of Object.entries(themeConfigs)) {
       expect(config.themeStyles.css !== undefined, name).toBe(WITH_STYLESHEET.includes(name));
     }

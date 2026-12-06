@@ -220,6 +220,8 @@ describe("the theme's drawing of Primer's components", () => {
     expect(css).toContain(`:scope ${s.select} {\n  align-items: center;\n  padding-block: 0;\n  min-block-size: 0;\n  white-space: nowrap;\n  padding-inline-end: var(--base-size-24, 1.5rem);\n}`);
     expect(css).toContain('border-radius: var(--theme-radius-overlay, 12px);');
     expect(css).toContain(`:scope ${s.select} option:checked {\n  background-color: var(--bgColor-accent-muted);`);
+    // A disabled option, or one in a disabled group, stays apart from the ones that can be chosen.
+    expect(css).toContain(`:scope ${s.select} option:disabled,\n:scope ${s.select} optgroup:disabled option {\n  background-color: transparent;\n  color: var(--fgColor-disabled);\n  font-weight: normal;\n  cursor: not-allowed;\n}`);
     // Nothing else is touched: no overlay, no list item, no card, no table.
     expect(css).not.toMatch(/Overlay|ActionList|borderRadius-large|DataTable/);
   });

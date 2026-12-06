@@ -58,22 +58,59 @@ export const scrollbarSx = {
   '&::-webkit-scrollbar-thumb:hover': { backgroundColor: THUMB_HOVER },
 } as const;
 
-/** A selector list split at its top-level commas (not those in `:is(a, b)`). */
+/**
+ * `scrollbarSx` with an element's own `sx` over it. A `scrollbarWidth` or
+ * `scrollbarColor` given in `sx` goes into both of the scrollbar's
+ * `@supports` branches too: set at the element's top level only, the
+ * branches, which come after it, would put the scrollbar's values back.
+ */
+export function withScrollbarSx<T extends object>(sx?: T): typeof scrollbarSx & T {
+  const own = (sx ?? {}) as { scrollbarWidth?: unknown; scrollbarColor?: unknown };
+  const over: Record<string, unknown> = {};
+  if (own.scrollbarWidth !== undefined) over.scrollbarWidth = own.scrollbarWidth;
+  if (own.scrollbarColor !== undefined) over.scrollbarColor = own.scrollbarColor;
+  return {
+    ...scrollbarSx,
+    ...(sx as T),
+    [WEBKIT]: { ...scrollbarSx[WEBKIT], ...over },
+    [STANDARD]: { ...scrollbarSx[STANDARD], ...over },
+  } as typeof scrollbarSx & T;
+}
+
+/**
+ * A selector list split at its top-level commas: not those in `:is(a, b)`
+ * or `[a="b"]`, in quotes, escaped (`\,`) or in a comment (which is dropped).
+ */
 function selectorsOf(selector: string): string[] {
   const parts: string[] = [];
   let depth = 0;
-  let start = 0;
+  let quote = '';
+  let part = '';
   for (let i = 0; i < selector.length; i++) {
     const c = selector[i];
-    if (c === '(' || c === '[') depth++;
-    else if (c === ')' || c === ']') depth--;
-    else if (c === ',' && depth === 0) {
-      parts.push(selector.slice(start, i));
-      start = i + 1;
+    if (c === '\\') {
+      part += c + (selector[i + 1] ?? '');
+      i++;
+    } else if (quote) {
+      part += c;
+      if (c === quote) quote = '';
+    } else if (c === '/' && selector[i + 1] === '*') {
+      const end = selector.indexOf('*/', i + 2);
+      i = end === -1 ? selector.length : end + 1;
+    } else if (c === '"' || c === "'") {
+      quote = c;
+      part += c;
+    } else if (c === ',' && depth === 0) {
+      parts.push(part);
+      part = '';
+    } else {
+      if (c === '(' || c === '[') depth++;
+      else if ((c === ')' || c === ']') && depth > 0) depth--;
+      part += c;
     }
   }
-  parts.push(selector.slice(start));
-  return parts.map(part => part.trim()).filter(Boolean);
+  parts.push(part);
+  return parts.map(p => p.trim()).filter(Boolean);
 }
 
 /**

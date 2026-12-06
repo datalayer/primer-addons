@@ -3,4 +3,6 @@
  * Distributed under the terms of the Modified BSD License.
  */
 
+export * from './scrollbar';
 export * from './ScrollArea';
+export * from './ScrollbarStyles';

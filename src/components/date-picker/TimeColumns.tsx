@@ -21,7 +21,9 @@
  */
 
 import { useEffect, useRef, useState } from "react";
-import { ActionList, Box, Text, TextInput } from "@primer/react";
+import { ActionList, Text, TextInput } from "@primer/react";
+import { Box } from "../box/Box";
+import { scrollbarSx } from "../scroll-area/scrollbar";
 
 /** `7` → `07`. Two digits, always, because a column of ragged numbers reads badly. */
 export const pad = (value: number): string => `${value}`.padStart(2, "0");
@@ -115,7 +117,7 @@ function Column({
           bg: "canvas.default",
           // The scrollbar is the only hint that there is more below, so it
           // stays: a hidden one turns the column into a list of six hours.
-          scrollbarWidth: "thin",
+          ...scrollbarSx,
         }}
       >
         <ActionList selectionVariant="single" aria-label={ariaLabel} sx={{ p: 1 }}>

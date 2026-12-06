@@ -72,6 +72,9 @@ describe('the themes that existed before the shape tokens', () => {
     .filter(name => !['agent', 'metal', 'vscode', ...ROUNDED].includes(name))
     .sort();
 
+  const withoutRadii = (styles: Record<string, unknown>) =>
+    Object.fromEntries(Object.entries(before(styles)).filter(([key]) => !/radius/i.test(key)));
+
   it('are five that keep their shape, and the three made rounded', () => {
     expect(names).toHaveLength(5);
   });
@@ -79,9 +82,11 @@ describe('the themes that existed before the shape tokens', () => {
   for (const name of names) {
     it(`${name} keeps every value it had`, () => {
       const styles = themeConfigs[name as keyof typeof themeConfigs].themeStyles;
+      // Matrix's corners were lowered to 2px (the user, 5 December 2026): every other value it kept.
+      const kept = name === 'matrix' ? withoutRadii : before;
       expect({
-        light: before(styles.light as Record<string, unknown>),
-        dark: before(styles.dark as Record<string, unknown>),
+        light: kept(styles.light as Record<string, unknown>),
+        dark: kept(styles.dark as Record<string, unknown>),
       }).toMatchSnapshot();
     });
   }

@@ -39,6 +39,7 @@ import { ToolbarDemo } from './ToolbarDemo';
 import { FloatingToolbarDemo } from './FloatingToolbarDemo';
 import { TabsDemo } from './TabsDemo';
 import { TruncateDemo } from './TruncateDemo';
+import { ScrollbarDemo } from './ScrollbarDemo';
 import { ActionButtonsDemo } from './ActionButtonsDemo';
 import { LabelsDemo } from './LabelsDemo';
 import { AnimatedTextDemo } from './AnimatedTextDemo';
@@ -269,6 +270,12 @@ export const demos: Demo[] = [
     title: 'Truncate',
     description: "Text cut at a width with an ellipsis, the whole of it in a tooltip: inline, expandable, and with the Box's sx (container queries included).",
     render: () => <TruncateDemo />,
+  },
+  {
+    slug: 'scrollbar',
+    title: 'Scrollbar',
+    description: "The discreet scrollbar, thin and in the theme's colours in every browser: ScrollArea, scrollbarSx for any Box, and ScrollbarStyles for a class, a selector or the whole application.",
+    render: () => <ScrollbarDemo />,
   },
   {
     slug: 'action-buttons',

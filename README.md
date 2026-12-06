@@ -34,6 +34,7 @@ This project has been [shared in a discussion](https://github.com/primer/react/d
 - [x] Hover Card
 - [x] Datalayer logos and text marks
 - [x] Progress Ring, Timer and Spinner Bar
+- [x] Scrollbar: Scroll Area, `scrollbarSx`, `SCROLLBAR_CLASS` and `ScrollbarStyles`
 - [x] Sheet
 - [x] Side Overlay
 - [x] Slider
@@ -204,6 +205,22 @@ import { Box } from '@datalayer/primer-addons';
 - **`sx` still works**, typed, while the call sites move to props: its keys are read as the props are (the same tokens) and its nested blocks — `'&:hover'`, `'& svg'`, `'@media (…)'`, `'@keyframes …'` — become rules of the same class, after the props'. No styled-components there either: Primer's `Box` on styled-components 6 passed `sx` on to the DOM. What a codemod cannot move to props (nested selectors, keyframes) stays in `sx`.
 
 The sources: `src/components/box/Box.tsx` (the design), `boxCss.ts` (the props and their scales, the stylesheet), `boxTokens.ts` (the tokens, generated from Primer's theme), `src/theme/css/primerBaseVars.ts` (Primer's variables no theme sets).
+
+## Scrollbars
+
+One discreet scrollbar, the same in Chromium, Safari and Firefox: narrow (8px, the rounded thumb inset to 4px) on a clear track, the thumb in the theme's `--borderColor-default`, `--fgColor-muted` on hover, so it follows light, dark and every theme. Chromium and Safari draw it from `::-webkit-scrollbar` (with `scrollbar-width` and `scrollbar-color` set back to `auto`, which would otherwise disable it, and which an ancestor's `scrollbar-color` would pass down); Firefox from `scrollbar-width: thin` and `scrollbar-color`. Nothing here changes an element's overflow, only its scrollbar's look.
+
+```tsx
+import { ScrollArea, scrollbarSx, SCROLLBAR_CLASS, ScrollbarStyles } from '@datalayer/primer-addons';
+
+<ScrollArea maxHeight={320}>…</ScrollArea>                    // a Box scrolling vertically, its scroll kept to itself
+<Box sx={{ overflowX: 'auto', ...scrollbarSx }}>…</Box>         // a Box of your own
+<ScrollbarStyles /> <pre className={SCROLLBAR_CLASS}>…</pre>  // any element, by class
+<ScrollbarStyles global />                                    // every scrollbar of the application, <html>'s included
+<ScrollbarStyles selector=".jp-Notebook *" />                 // the elements a selector matches
+```
+
+`scrollbarCss(selector)` is the same stylesheet as text. An element may colour its own scrollbar with `--dla-scrollbar-thumb`, `--dla-scrollbar-thumb-hover` and `--dla-scrollbar-track` (a grid painting its track as its headers). The sources: `src/components/scroll-area/`.
 
 ## Theme accents
 

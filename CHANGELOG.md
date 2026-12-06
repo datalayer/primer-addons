@@ -10,6 +10,8 @@ Each version links the section of the README that documents it. The `agent` them
 
 ## Unreleased
 
+- The discreet scrollbar ([Scrollbars](https://github.com/datalayer/primer-addons/blob/main/README.md#scrollbars)), one look in Chromium, Safari and Firefox, in the theme's colours: `ScrollArea`, `scrollbarSx`, `SCROLLBAR_CLASS` with `ScrollbarStyles` (`global` for every scrollbar of an application, `selector` for some), `scrollbarCss` and the `--dla-scrollbar-*` overrides. **Breaking.** `thinScrollbarSx` is `scrollbarSx`, with no alias. The date picker's time columns and the colour-mode circle's panel wear it.
+
 ## 1.0.59
 
 3 December 2026. The layouts ([Layouts](https://github.com/datalayer/primer-addons/blob/main/README.md#layouts)): `Stack`, `Cluster`, `Center`, `Grid`, `Sidebar`, `Split`, `Switcher`, `HolyGrail` and `Masonry` (`Masonry.Item span="full"`), each a `Box` with a few props, gaps on the space scale, most following the width of what holds them. `Masonry` packs items of unequal heights at the top of the shortest column, in reading order (the elements keep the order of the items), from one `ResizeObserver` and one layout per frame; a CSS grid of the same columns before it can measure. `masonryPlacement`, `masonryColumnCount` and `masonryColumnWidth` are exported. The gallery's *Layout* page (`/layout`) shows them.

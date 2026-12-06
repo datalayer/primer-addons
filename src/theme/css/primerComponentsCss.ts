@@ -27,6 +27,7 @@ export const primerComponentSelectors = {
   button: '[class*="prc-Button-ButtonBase"]',
   textInput: '[class*="prc-components-TextInputBaseWrapper"]',
   textArea: '[class*="prc-Textarea-TextArea"]',
+  select: '[class*="prc-Select-Select-"]',
   segmentedControl: '[class*="prc-SegmentedControl-SegmentedControl"]',
   buttonGroup: '[class*="prc-ButtonGroup-ButtonGroup"]',
   underlineTab: '[class*="prc-components-UnderlineItem"]',
@@ -50,6 +51,13 @@ const sel = primerComponentSelectors;
  *   lines is a lozenge. Where a control draws more than one element from the
  *   token — a segmented control's track and segments, a button group's ends
  *   — the token itself is set on the control, and Primer's rules draw it.
+ *   A select's list of options, where the browser lets a page draw it
+ *   (`appearance: base-select`), is drawn as the theme's overlay: its
+ *   corner, its ground and its hairline (no shadow: a theme draws one, the
+ *   frame's), each option a
+ *   rounded row, the chosen one in the accent; elsewhere the browser's own.
+ *   The select itself keeps Primer's box there: its label on one line,
+ *   centred, with room at its end for Primer's arrow.
  * - `radiusTable` — a data table's outer corners (`--table-border-radius`).
  * - `tableHeaderBg`, `tableHeaderFg` — its header band and header text.
  * - `tableBorder` — the hairline between and around its cells.
@@ -68,6 +76,50 @@ export function primerComponentsCss(shape: Partial<ThemeShape> = {}): string {
 }
 :scope ${sel.buttonGroup} {
   --borderRadius-medium: var(--theme-radius-control);
+}`);
+    rules.push(`@supports (appearance: base-select) {
+:scope ${sel.select},
+:scope ${sel.select}::picker(select) {
+  appearance: base-select;
+}
+:scope ${sel.select} {
+  align-items: center;
+  padding-block: 0;
+  min-block-size: 0;
+  white-space: nowrap;
+  padding-inline-end: var(--base-size-24, 1.5rem);
+}
+:scope ${sel.select}::picker-icon {
+  display: none;
+}
+:scope ${sel.select}::picker(select) {
+  margin-top: 4px;
+  padding: 4px;
+  border: 1px solid var(--borderColor-default);
+  border-radius: var(--theme-radius-overlay, 12px);
+  background-color: var(--overlay-bgColor, var(--bgColor-default));
+  color: var(--fgColor-default);
+}
+:scope ${sel.select} option {
+  padding: 6px 12px;
+  border-radius: var(--borderRadius-medium);
+  background-color: transparent;
+  color: var(--fgColor-default);
+  cursor: pointer;
+}
+:scope ${sel.select} option::checkmark {
+  display: none;
+}
+:scope ${sel.select} option:hover,
+:scope ${sel.select} option:focus-visible {
+  background-color: var(--control-transparent-bgColor-hover, var(--bgColor-neutral-muted));
+  outline: none;
+}
+:scope ${sel.select} option:checked {
+  background-color: var(--bgColor-accent-muted);
+  color: var(--fgColor-accent);
+  font-weight: 600;
+}
 }`);
   }
   if (shape.radiusTable !== undefined) {

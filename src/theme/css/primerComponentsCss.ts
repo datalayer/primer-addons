@@ -120,6 +120,13 @@ export function primerComponentsCss(shape: Partial<ThemeShape> = {}): string {
   color: var(--fgColor-accent);
   font-weight: 600;
 }
+:scope ${sel.select} option:disabled,
+:scope ${sel.select} optgroup:disabled option {
+  background-color: transparent;
+  color: var(--fgColor-disabled);
+  font-weight: normal;
+  cursor: not-allowed;
+}
 }`);
   }
   if (shape.radiusTable !== undefined) {

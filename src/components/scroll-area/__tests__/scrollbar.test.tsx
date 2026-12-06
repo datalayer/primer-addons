@@ -17,7 +17,7 @@ import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { boxClassOf } from '../../box/Box';
-import { SCROLLBAR_CLASS, ScrollArea, ScrollbarStyles, scrollbarCss, scrollbarSx } from '..';
+import { SCROLLBAR_CLASS, ScrollArea, ScrollbarStyles, scrollbarCss, scrollbarSx, withScrollbarSx } from '..';
 
 beforeAll(() => {
   (globalThis as any).IS_REACT_ACT_ENVIRONMENT = true;
@@ -72,6 +72,19 @@ describe('scrollbarCss', () => {
     const list = scrollbarCss('.a, :is(.b, .c) pre');
     expect(list).toContain('.a::-webkit-scrollbar,:is(.b, .c) pre::-webkit-scrollbar{');
   });
+
+  it('splits no comma in quotes, escaped or in a comment, and drops comments', () => {
+    expect(scrollbarCss('[data-label="("], .b')).toContain('[data-label="("]::-webkit-scrollbar,.b::-webkit-scrollbar{');
+    expect(scrollbarCss("[title='a, b'] pre")).toContain("[title='a, b'] pre::-webkit-scrollbar{");
+    expect(scrollbarCss('.a\\,b, .c')).toContain('.a\\,b::-webkit-scrollbar,.c::-webkit-scrollbar{');
+    expect(scrollbarCss('.a /* x, y */, .b')).toContain('.a::-webkit-scrollbar,.b::-webkit-scrollbar{');
+    expect(scrollbarCss('.a/**/.b')).toContain('.a.b::-webkit-scrollbar{');
+  });
+
+  it('keeps a hex escape a comment ended apart from what follows', () => {
+    expect(scrollbarCss('.a\\31/**/ .b')).toContain('.a\\31  .b::-webkit-scrollbar{');
+    expect(scrollbarCss('.a\\\\31/**/.b')).toContain('.a\\\\31.b::-webkit-scrollbar{');
+  });
 });
 
 describe('scrollbarSx', () => {
@@ -87,6 +100,30 @@ describe('scrollbarSx', () => {
 
   it('sets no overflow', () => {
     expect(JSON.stringify(scrollbarSx)).not.toMatch(/overflow/i);
+  });
+
+  it('withScrollbarSx puts an element\'s own scrollbar width and colour in both branches', () => {
+    const box = boxClassOf({}, withScrollbarSx({ scrollbarWidth: 'none', scrollbarColor: 'red blue' }))!;
+    const css = box.rules.join('\n').split(box.className).join('X');
+    expect(css).toContain('@supports selector(::-webkit-scrollbar){.X{scrollbar-width:none;scrollbar-color:red blue}}');
+    expect(css).toContain('@supports not selector(::-webkit-scrollbar){.X{scrollbar-width:none;scrollbar-color:red blue}}');
+  });
+
+  it('withScrollbarSx keeps the element\'s own @supports blocks of the same conditions', () => {
+    const box = boxClassOf(
+      {},
+      withScrollbarSx({ '@supports not selector(::-webkit-scrollbar)': { scrollbarWidth: 'none', color: 'red' } }),
+    )!;
+    const css = box.rules.join('\n').split(box.className).join('X');
+    expect(css).toMatch(/@supports not selector\(::-webkit-scrollbar\)\{\.X\{scrollbar-width:none;scrollbar-color:var\(--dla-scrollbar-thumb[^}]*;color:red\}\}/);
+  });
+
+  it('withScrollbarSx keeps a branch\'s default where the element\'s value is unset', () => {
+    const box = boxClassOf({}, withScrollbarSx({ scrollbarWidth: [null, 'none'], scrollbarColor: null }))!;
+    const css = box.rules.join('\n').split(box.className).join('X');
+    expect(css).toContain('@supports selector(::-webkit-scrollbar){.X{scrollbar-width:auto;scrollbar-color:auto}}');
+    expect(css).toMatch(/@supports not selector\(::-webkit-scrollbar\)\{\.X\{scrollbar-width:thin;scrollbar-color:var/);
+    expect(css).toMatch(/scrollbar-width:none/);
   });
 });
 

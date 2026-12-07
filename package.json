@@ -64,7 +64,6 @@
     "@storybook/react": "^9.0.15",
     "@storybook/react-vite": "^9.0.15",
     "@storybook/testing-library": "^0.2.2",
-    "@types/prettier": "^3.0.0",
     "@types/react": "19.2.18",
     "@types/react-dom": "19.2.5",
     "@types/styled-components": "^5.1.34",

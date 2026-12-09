@@ -4,6 +4,7 @@
  */
 
 export * from "./DatalayerLogo";
+export * from "./DatalayerLogo2";
 export * from "./DatalayerLogoText";
 export * from "./DatalayerText";
 export * from "./DatalayerTextAI";

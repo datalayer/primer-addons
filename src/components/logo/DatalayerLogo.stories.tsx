@@ -7,6 +7,7 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { Box, Text } from "@primer/react";
 import {
   DatalayerLogo,
+  DatalayerLogo2,
   DatalayerLogoText,
   DatalayerText,
   DatalayerTextAI,
@@ -139,6 +140,16 @@ export const AllThemes: Story = {
           </Text>
         </Box>
       ))}
+    </Box>
+  ),
+};
+
+/** The light-lines logo: three lines crossed by a ray, with the name and alone. */
+export const LightLines: Story = {
+  render: ({ variant, colorMode }) => (
+    <Box p={3} bg="canvas.default" display="flex" sx={{ flexDirection: "column", gap: 3 }}>
+      <DatalayerLogo2 variant={variant} colorMode={colorMode} size={64} />
+      <DatalayerLogo2 variant={variant} colorMode={colorMode} size={64} withText={false} />
     </Box>
   ),
 };

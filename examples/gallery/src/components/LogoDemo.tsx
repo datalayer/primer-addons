@@ -6,6 +6,7 @@
 import {
   Box,
   DatalayerLogo,
+  DatalayerLogo2,
   DatalayerLogoText,
   DatalayerText,
   DatalayerTextAI,
@@ -21,6 +22,9 @@ export function LogoDemo() {
       <DatalayerText />
       <DatalayerLogoText variant={theme} colorMode={colorMode} />
       <DatalayerTextAI variant={theme} colorMode={colorMode} />
+      {/* The light-lines logo: with its name, and the mark alone. */}
+      <DatalayerLogo2 variant={theme} colorMode={colorMode} size={64} />
+      <DatalayerLogo2 variant={theme} colorMode={colorMode} size={64} withText={false} />
     </Box>
   );
 }

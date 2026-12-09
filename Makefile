@@ -38,6 +38,14 @@ clean: ## deletes node_modules, lib, build... folders and other generated info, 
 install: ## install npm dependencies
 	npm install
 
+# The light-lines logo is drawn by a script: the lines, and the name outlined
+# from Raleway Regular, which is in the branding repository and not here.
+# DatalayerLogo2.tsx carries a copy of the paths: update it after a change.
+LOGO_FONT?=$(HOME)/Content/datalayer-branding/fonts/0-ideas/selection/Raleway/static/Raleway-Regular.ttf
+
+logo: ## draw src/components/logo/base/datalayer-2.svg (needs fonttools; LOGO_FONT=<Raleway-Regular.ttf>)
+	python3 src/components/logo/base/datalayer-2.py "$(LOGO_FONT)"
+
 publish-npm: # publish the npm packages
 	npm run build && \
 		npm publish --access public

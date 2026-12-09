@@ -99,6 +99,8 @@ export function ViewTabs<T extends string>({
     [tabs, onChange],
   );
 
+  const anySelected = tabs.some(tab => tab.id === value);
+
   const list = (
     <Box
       display="flex"
@@ -108,8 +110,11 @@ export function ViewTabs<T extends string>({
       aria-label={label}
       data-testid={trailing ? undefined : testId}
     >
-      {tabs.map(tab => {
+      {tabs.map((tab, index) => {
         const selected = tab.id === value;
+        // With no tab open (the value names a page the tabs do not hold), the
+        // first one takes the keyboard, so the list stays reachable.
+        const focusable = selected || (index === 0 && !anySelected);
         return (
           <Fragment key={tab.id}>
             <Button
@@ -119,7 +124,7 @@ export function ViewTabs<T extends string>({
               size="small"
               role="tab"
               aria-selected={selected}
-              tabIndex={selected ? 0 : -1}
+              tabIndex={focusable ? 0 : -1}
               variant={selected ? 'primary' : 'invisible'}
               disabled={tab.disabled}
               title={tab.title}

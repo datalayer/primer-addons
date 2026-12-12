@@ -3,17 +3,23 @@
  * Distributed under the terms of the Modified BSD License.
  */
 
+import { dirname } from "node:path";
 import type { StorybookConfig } from "@storybook/react-vite";
+
+// Resolve from this package so Storybook's hoisted CLI can load local presets.
+function packageDirectory(name: string): string {
+  return dirname(require.resolve(`${name}/package.json`));
+}
 
 const config: StorybookConfig = {
   stories: ["../src/**/*.mdx", "../src/**/*.stories.@(js|jsx|ts|tsx)"],
   addons: [
-    "@storybook/addon-essentials",
-    "@storybook/addon-docs",
-    "@storybook/addon-links",
+    packageDirectory("@storybook/addon-essentials"),
+    packageDirectory("@storybook/addon-docs"),
+    packageDirectory("@storybook/addon-links"),
   ],
   framework: {
-    name: "@storybook/react-vite",
+    name: packageDirectory("@storybook/react-vite"),
     options: {},
   },
   docs: {},

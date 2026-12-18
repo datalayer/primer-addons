@@ -39,6 +39,12 @@ export {
   type AppearancePluginConfig,
 } from "./AppearancePlugin";
 export {
+  ScrollbarPlugin,
+  SCROLLBAR_PLUGIN_NAME,
+  SCROLLBAR_PLUGIN_STYLE_ATTRIBUTE,
+  type ScrollbarPluginConfig,
+} from "./ScrollbarPlugin";
+export {
   PageLayoutPlugin,
   PAGE_LAYOUT_PLUGIN_NAME,
   PageLayoutSlots,

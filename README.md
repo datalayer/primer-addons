@@ -222,6 +222,16 @@ import { ScrollArea, scrollbarSx, SCROLLBAR_CLASS, ScrollbarStyles } from '@data
 
 `scrollbarCss(selector)` is the same stylesheet as text. An element may colour its own scrollbar with `--dla-scrollbar-thumb`, `--dla-scrollbar-thumb-hover` and `--dla-scrollbar-track` (a grid painting its track as its headers). The sources: `src/components/scroll-area/`.
 
+In a [Reactor](https://github.com/datalayer/reactor) application the same scrollbar is a plugin: list it and every scrolling element of the page wears it, until the plugin is switched off.
+
+```tsx
+import { ScrollbarPlugin } from '@datalayer/primer-addons/lib/reactor';
+import { configurePlugin } from '@datalayer/reactor';
+
+plugins: [ThemePlugin, ScrollbarPlugin]                                    // everything that scrolls
+plugins: [configurePlugin(ScrollbarPlugin, { selector: '.jp-Notebook *' })] // the elements a selector matches
+```
+
 ## Theme accents
 
 Six soft accents, and an application takes one — **over any theme**: `datalayer`, `spatial`, `lovely`, `matrix`, `earth`, `sand`, `ivory`, `sun` and `agent` alike (decided 2026-10-07; they coloured `agent` alone before). The [gallery](examples/gallery)'s *Theme Accents* page shows the six in whatever theme and colour mode the gallery wears, beside the theme's own, with its tokens read back. Each is five values — the accent, the text that sits on it, the **stage** (the tint behind a hosted application), a **quiet** tint (the agent's bubble, a draft) and the accent **as text** (a link, a suggested question) — the last three each with a light and a dark value.

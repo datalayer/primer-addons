@@ -10,6 +10,7 @@ Each version links the section of the README that documents it. The `agent` them
 
 ## Unreleased
 
+- `ScrollbarPlugin` (`@datalayer/primer-addons/lib/reactor`, [Scrollbars](https://github.com/datalayer/primer-addons/blob/main/README.md#scrollbars)): the discreet scrollbar as a Reactor plugin, on everything that scrolls in the page while it is on; `selector` or `global: false` narrow it. Released in 1.0.63.
 - The discreet scrollbar ([Scrollbars](https://github.com/datalayer/primer-addons/blob/main/README.md#scrollbars)), one look in Chromium, Safari and Firefox, in the theme's colours: `ScrollArea`, `scrollbarSx`, `SCROLLBAR_CLASS` with `ScrollbarStyles` (`global` for every scrollbar of an application, `selector` for some), `scrollbarCss` and the `--dla-scrollbar-*` overrides. **Breaking.** `thinScrollbarSx` is `scrollbarSx`, with no alias. The date picker's time columns and the colour-mode circle's panel wear it.
 
 ## 1.0.59

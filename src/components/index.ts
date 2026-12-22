@@ -13,6 +13,7 @@ export * from "./appearance/ThemeCircle";
 export * from "./box/Box";
 export * from "./calendar-picker";
 export * from "./card/Card";
+export * from "./card/CollapsibleCard";
 export * from "./hover-card";
 export * from "./entity-avatar";
 export * from "./scroll-area";

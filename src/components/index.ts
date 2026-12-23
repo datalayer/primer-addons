@@ -14,6 +14,7 @@ export * from "./box/Box";
 export * from "./calendar-picker";
 export * from "./card/Card";
 export * from "./card/CollapsibleCard";
+export * from "./card/Notice";
 export * from "./hover-card";
 export * from "./entity-avatar";
 export * from "./scroll-area";

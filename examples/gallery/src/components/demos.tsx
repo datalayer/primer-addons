@@ -11,6 +11,7 @@ import { ThemeCircleDemo } from './ThemeCircleDemo';
 import { BoxDemo } from './BoxDemo';
 import { CardDemo } from './CardDemo';
 import { CollapsibleCardDemo } from './CollapsibleCardDemo';
+import { NoticeDemo } from './NoticeDemo';
 import { PrimerDemo } from './PrimerDemo';
 import { HoverCardDemo } from './HoverCardDemo';
 import { EntityAvatarDemo } from './EntityAvatarDemo';
@@ -120,6 +121,13 @@ export const demos: Demo[] = [
     description:
       'A Card that folds under a header button, and its filter for a long list: CollapsibleCard with rows and a filter field over them, CollapsibleCardGroup with one field above many cards, and FilterField alone.',
     render: () => <CollapsibleCardDemo />,
+  },
+  {
+    slug: 'notice',
+    title: 'Notice',
+    description:
+      'Standing information in a page, on the theme\'s Card: a title, a sentence, a tone (neutral, accent, success, attention, danger) as a wash or along the leading edge, an octicon, actions and a cross.',
+    render: () => <NoticeDemo />,
   },
   {
     slug: 'hover-card',

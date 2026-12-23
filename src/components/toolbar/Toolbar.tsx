@@ -493,7 +493,7 @@ export function Toolbar({
     if (item.type === "custom" && item.overflow) {
       const { label, icon, onSelect, render } = item.overflow;
       if (render) {
-        return { ...item, render };
+        return { ...item, render: () => render({ close }) };
       }
       if (onSelect) {
         return {

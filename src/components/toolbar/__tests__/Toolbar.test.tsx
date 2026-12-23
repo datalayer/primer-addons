@@ -208,6 +208,43 @@ describe("Toolbar overflow", () => {
     expect(save).toHaveBeenCalledTimes(1);
   });
 
+  it("lets a node drawn in the menu close it once the person has chosen", () => {
+    room = 120;
+    const pick = vi.fn();
+    const items: ToolbarItem[] = [
+      button("first"),
+      button("second"),
+      {
+        key: "mode",
+        type: "custom",
+        render: () => <span>Mode</span>,
+        overflow: {
+          render: (menu) => (
+            <button
+              type="button"
+              data-testid="mode-pick"
+              onClick={() => {
+                pick();
+                menu.close();
+              }}
+            >
+              Draggable
+            </button>
+          ),
+        },
+      },
+    ];
+    act(() => root.render(<Toolbar items={items} />));
+    const menu = openMenu();
+    const choice = menu?.querySelector<HTMLButtonElement>(
+      '[data-testid="mode-pick"]',
+    );
+    act(() => choice!.click());
+    expect(pick).toHaveBeenCalledTimes(1);
+    // Nothing of the menu is left behind, wherever its toolbar goes next.
+    expect(document.querySelector("[data-toolbar-overflow-menu]")).toBeNull();
+  });
+
   it("keeps every item on the line with overflow off", () => {
     room = 50;
     const items = ["a", "b", "c"].map((key) => button(key));

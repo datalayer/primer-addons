@@ -47,7 +47,8 @@ export interface ToolbarItemBase {
  *
  * - `onSelect`: a labelled menu row (`label`, `icon`) that runs it and
  *   closes the menu — for a control whose node only makes sense on the line.
- * - `render`: a node of its own for the menu.
+ * - `render`: a node of its own for the menu; it is handed the menu, and
+ *   closes it once the person has chosen (`menu.close()`).
  * - neither: the item's own `render()` is drawn in the menu as on the line.
  */
 export interface ToolbarOverflowRepresentation {
@@ -58,7 +59,13 @@ export interface ToolbarOverflowRepresentation {
   /** Run when the menu row is chosen; the menu closes after. */
   onSelect?: () => void;
   /** A node of its own for the menu instead of a row. */
-  render?: () => ReactNode;
+  render?: (menu: ToolbarOverflowMenu) => ReactNode;
+}
+
+/** The overflow menu, as a node drawn in it sees it. */
+export interface ToolbarOverflowMenu {
+  /** Closes the menu: a choice made in it leaves nothing open behind. */
+  close: () => void;
 }
 
 /**

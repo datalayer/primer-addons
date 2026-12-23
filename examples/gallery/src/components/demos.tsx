@@ -10,6 +10,7 @@ import { ColorModeCircleDemo } from './ColorModeCircleDemo';
 import { ThemeCircleDemo } from './ThemeCircleDemo';
 import { BoxDemo } from './BoxDemo';
 import { CardDemo } from './CardDemo';
+import { CollapsibleCardDemo } from './CollapsibleCardDemo';
 import { PrimerDemo } from './PrimerDemo';
 import { HoverCardDemo } from './HoverCardDemo';
 import { EntityAvatarDemo } from './EntityAvatarDemo';
@@ -112,6 +113,13 @@ export const demos: Demo[] = [
     description:
       "primer-addons' Card on the theme's tokens: slots (Header, Cover, Image, Content, Footer, Actions), border, rounded, shadow, the variants, interactive, selected, dashed, disabled and an accent edge.",
     render: () => <CardDemo />,
+  },
+  {
+    slug: 'collapsible-card',
+    title: 'Collapsible Card',
+    description:
+      'A Card that folds under a header button, and its filter for a long list: CollapsibleCard with rows and a filter field over them, CollapsibleCardGroup with one field above many cards, and FilterField alone.',
+    render: () => <CollapsibleCardDemo />,
   },
   {
     slug: 'hover-card',

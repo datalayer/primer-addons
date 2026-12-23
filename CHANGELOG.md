@@ -10,6 +10,7 @@ Each version links the section of the README that documents it. The `agent` them
 
 ## Unreleased
 
+- `CollapsibleCard` filters a long body: `rows` (each with the text it is found by) and `filter` put a field at the top of the body that keeps the rows having every word typed, counts them, and is cleared by its cross or Escape. `CollapsibleCardGroup` puts one field above many cards: each keeps its matching rows, a card with none is not drawn, those that match open. `FilterField` and `matchesFilter` are exported for a list that is not folded. The gallery's *Collapsible Card* page (`/collapsible-card`) shows them. Released in 1.0.66.
 - `ScrollbarPlugin` (`@datalayer/primer-addons/lib/reactor`, [Scrollbars](https://github.com/datalayer/primer-addons/blob/main/README.md#scrollbars)): the discreet scrollbar as a Reactor plugin, on everything that scrolls in the page while it is on; `selector` or `global: false` narrow it. Released in 1.0.63.
 - The discreet scrollbar ([Scrollbars](https://github.com/datalayer/primer-addons/blob/main/README.md#scrollbars)), one look in Chromium, Safari and Firefox, in the theme's colours: `ScrollArea`, `scrollbarSx`, `SCROLLBAR_CLASS` with `ScrollbarStyles` (`global` for every scrollbar of an application, `selector` for some), `scrollbarCss` and the `--dla-scrollbar-*` overrides. **Breaking.** `thinScrollbarSx` is `scrollbarSx`, with no alias. The date picker's time columns and the colour-mode circle's panel wear it.
 

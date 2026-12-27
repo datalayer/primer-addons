@@ -23,6 +23,7 @@ import { ColorSwatchDemo } from './ColorSwatchDemo';
 import { SheetDemo } from './SheetDemo';
 import { ThemeAccentsDemo } from './ThemeAccentsDemo';
 import { CollaboratorPaletteDemo } from './CollaboratorPaletteDemo';
+import { CollaboratorsDemo } from './CollaboratorsDemo';
 import { ColorPickerDemo } from './ColorPickerDemo';
 import { CalendarPickerDemo } from './CalendarPickerDemo';
 import { DatePickerDemo } from './DatePickerDemo';
@@ -231,6 +232,13 @@ export const demos: Demo[] = [
     description:
       "Who is who, in colour: the theme's bright palette handed out by a stable hash.",
     render: () => <CollaboratorPaletteDemo />,
+  },
+  {
+    slug: 'collaborators',
+    title: 'Collaborators',
+    description:
+      'Who is present in a shared document, deck, spreadsheet or notebook: a stack of avatars ringed in each collaborator\'s colour, a card with where they are, a chip for the rest, and a flag for a remote cursor.',
+    render: () => <CollaboratorsDemo />,
   },
   {
     slug: 'color-picker',

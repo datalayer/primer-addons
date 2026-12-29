@@ -66,6 +66,11 @@ export type SplitButtonProps<T extends string = string> = {
   defaultValue?: T;
   /** Another choice was picked in the menu. */
   onChange?: (value: T) => void;
+  /**
+   * A choice was picked in the menu, the current one included: a menu whose
+   * picks run at once (a *New* button) runs them here.
+   */
+  onPick?: (value: T) => void;
   /** The main part was pressed: run the current choice. */
   onRun?: (value: T) => void;
   /** An `action` was picked in the menu. */
@@ -117,6 +122,7 @@ export function SplitButton<T extends string = string>({
   value,
   defaultValue,
   onChange,
+  onPick,
   onRun,
   onSelect,
   pressed,
@@ -146,6 +152,7 @@ export function SplitButton<T extends string = string>({
     if (option.value !== current) {
       onChange?.(option.value);
     }
+    onPick?.(option.value);
   };
 
   return (

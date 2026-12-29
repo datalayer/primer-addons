@@ -106,7 +106,8 @@ toolbar, its parent and every item (an item that draws nothing takes no room).
 it that opens the menu of choices (Primer's `ButtonGroup`, `Button`,
 `IconButton` and `ActionMenu`, so it wears the theme, light and dark). A
 choice picked in the menu becomes the current one, and the main part says it
-and runs it (`onRun`); `onChange` hears the pick, `value` holds the current
+and runs it (`onRun`); `onChange` hears a change, `onPick` every pick (the
+current choice included, for a menu whose picks run at once), `value` holds the current
 choice in the host (`defaultValue` otherwise). An option marked `action` runs
 at once when picked (`onSelect`) and leaves the current choice alone — a
 *Clear*, a colour, `selected` marking the one in use; `group` puts options in a

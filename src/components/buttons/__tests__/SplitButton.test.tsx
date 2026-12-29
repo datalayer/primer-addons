@@ -74,6 +74,20 @@ describe('SplitButton', () => {
     expect(onRun).toHaveBeenCalledWith('link');
   });
 
+  it('hands every picked choice to onPick, the current one included', () => {
+    const onPick = vi.fn();
+    const onChange = vi.fn();
+    draw({ onPick, onChange });
+    fireEvent.click(caret());
+    fireEvent.click(screen.getByRole('menuitemradio', { name: 'Copy' }));
+    expect(onPick).toHaveBeenLastCalledWith('copy');
+    expect(onChange).not.toHaveBeenCalled();
+    fireEvent.click(caret());
+    fireEvent.click(screen.getByRole('menuitemradio', { name: 'Copy link' }));
+    expect(onPick).toHaveBeenLastCalledWith('link');
+    expect(onChange).toHaveBeenCalledWith('link');
+  });
+
   it('runs an action at once and keeps the current choice', () => {
     const onSelect = vi.fn();
     const onChange = vi.fn();
